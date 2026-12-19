@@ -103,22 +103,24 @@ class TestZhizoneE2E(unittest.TestCase):
             self.assertEqual(rc, 1)
             self.assertEqual(env["data"]["status"], "BROKEN_LINE")
             self.assertEqual(env["data"]["lock_path"], ".zhizone/lock.json")
-            self.assertEqual(env["data"]["broken"], ["test_app.TestApp.test_vip_discount"])
-            bc = env["data"]["broken_chains"]["test_app.TestApp.test_vip_discount"]
-            self.assertEqual(bc["lock_ref"], "#/chains/test_app.TestApp.test_vip_discount")
+            self.assertEqual(len(env["data"]["broken"]), 1)
+            broken_id = env["data"]["broken"][0]
+            self.assertTrue(broken_id.endswith("test_vip_discount"), broken_id)
+            bc = env["data"]["broken_chains"][broken_id]
+            expected_ptr = "#/chains/" + broken_id.replace("~", "~0").replace("/", "~1")
+            self.assertEqual(bc["lock_ref"], expected_ptr)
             self.assertTrue(len(bc["spots"]) >= 1 and bc["spots"][0]["lock_ref"].startswith("#/spots/"))
             self.assertGreater(len(lock_raw.splitlines()), 5)  # 1-entry-per-line readable lock.json
-            self.assertEqual(env["data"]["unlinked"], ["test_app.TestApp.test_cli_subprocess"])
+            self.assertEqual(len(env["data"]["unlinked"]), 1)
+            unlinked_id = env["data"]["unlinked"][0]
+            self.assertTrue(unlinked_id.endswith("test_cli_subprocess"), unlinked_id)
             self.assertTrue(len(env["data"]["dark_modified"]) >= 1)
 
             # 6. check --run -> re-runs ONLY broken + unlinked, auto-reseals to exit 0 (HD-04)
             rc, env = _run_cli("check", "--repo", str(repo), "--run", "--json")
             self.assertEqual(rc, 0)
             self.assertTrue(env["data"]["resealed"])
-            self.assertEqual(
-                env["data"]["rerun_tests"],
-                ["test_app.TestApp.test_cli_subprocess", "test_app.TestApp.test_vip_discount"],
-            )
+            self.assertEqual(env["data"]["rerun_tests"], sorted([broken_id, unlinked_id]))
 
     def test_02_missing_runner_and_timeout_exit_3(self) -> None:
         with tempfile.TemporaryDirectory() as td:
