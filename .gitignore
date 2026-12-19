@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.coverage
+.DS_Store
+.zhizone/
+.zhiyilink.json
+.zhiyi/board.html
+.zhiyi/events.jsonl
+*.sqlite
+*.db

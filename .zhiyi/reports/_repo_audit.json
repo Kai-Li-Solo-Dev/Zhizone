@@ -1,0 +1,197 @@
+{
+  "role": "overall_auditor",
+  "verdict": "PASS",
+  "rule_findings": [
+    {
+      "summary": "Round-3 blocking fix is present. ProbeResult.stopTest adds each executed test id to recorded_ids. After suite.run(res), every res.errors entry whose test is not a unittest.TestCase, or whose id was never recorded, is appended to load_errors. This covers the setUpClass, tearDownClass, setUpModule and tearDownModule _ErrorHolder entries.",
+      "blocking": false,
+      "citations": [
+        {
+          "source": "src/supply/python/py_probe.py",
+          "quote": "recorded_ids.add(tid)"
+        },
+        {
+          "source": "src/supply/python/py_probe.py",
+          "quote": "for err_test, _ in res.errors:"
+        },
+        {
+          "source": "src/supply/python/py_probe.py",
+          "quote": "if not isinstance(err_test, unittest.TestCase) or err_test.id() not in recorded_ids:"
+        }
+      ]
+    },
+    {
+      "summary": "Fail-closed path for non-empty load_errors is verified end to end. seal_lock returns PROBE_ERROR with no lock, and cli writes the lock only when sealed_ok is true. out_core maps PROBE_ERROR to exit 3. reseal_after_rerun also returns PROBE_ERROR before any merge, as structure_map.md and HD-03 require.",
+      "blocking": false,
+      "citations": [
+        {
+          "source": "src/core/line_core.py",
+          "quote": "if isinstance(errs, list) and len(errs) > 0:"
+        },
+        {
+          "source": "src/core/line_core.py",
+          "quote": "err = _probe_failure_kind(probe)"
+        },
+        {
+          "source": "src/core/line_core.py",
+          "quote": "return {\"resealed\": False, \"status\": err, \"lock\": None}"
+        },
+        {
+          "source": "src/system/cli.py",
+          "quote": "if res[\"sealed_ok\"] and res[\"lock\"] is not None:"
+        },
+        {
+          "source": "src/core/out_core.py",
+          "quote": "def _is_system_error(payload: dict[str, Any]) -> bool:"
+        },
+        {
+          "source": "structure_map.md",
+          "quote": "`line_core.seal_lock` fails closed with `PROBE_ERROR` (exit `3`, no lock written) whenever `load_errors` is non-empty"
+        }
+      ]
+    },
+    {
+      "summary": "test_05 step 8 writes the exact setUpClass crash repro (class A raises in setUpClass, class B passes). It runs lock with --runner unittest and asserts rc == 3 and error_kind == PROBE_ERROR.",
+      "blocking": false,
+      "citations": [
+        {
+          "source": "tests/test_zhizone_e2e.py",
+          "quote": "# 8. Failing unittest setUpClass MUST fail closed with PROBE_ERROR exit 3 (never dropped!)"
+        },
+        {
+          "source": "tests/test_zhizone_e2e.py",
+          "quote": "        raise RuntimeError('boom')"
+        },
+        {
+          "source": "tests/test_zhizone_e2e.py",
+          "quote": "self.assertEqual(env[\"data\"][\"error_kind\"], \"PROBE_ERROR\")"
+        }
+      ]
+    },
+    {
+      "summary": "Both secondary fixes are present. addUnexpectedSuccess sets _outcome to FAIL. addSkip clears hits, so a test skipped before any prod line runs has zero valid hits and is classified UNLINKED rather than SEALED.",
+      "blocking": false,
+      "citations": [
+        {
+          "source": "src/supply/python/py_probe.py",
+          "quote": "super().addUnexpectedSuccess(test)"
+        },
+        {
+          "source": "src/supply/python/py_probe.py",
+          "quote": "super().addSkip(test, reason)"
+        },
+        {
+          "source": "src/core/line_core.py",
+          "quote": "    if not valid_hits:\n        return \"UNLINKED\""
+        }
+      ]
+    },
+    {
+      "summary": "Signed decisions HD-01 through HD-06 are respected and were not relitigated. Supply units import no System modules; the runner is injected by cli. Check priority, the guided/strict exit codes for DARK_MODIFIED, and FAILED_AT_LOCK/MOCK_CUT persistence match structure_map.md.",
+      "blocking": false,
+      "citations": [
+        {
+          "source": ".zhiyi/decisions.json",
+          "quote": "FAILED_AT_LOCK and MOCK_CUT trigger exit 1 on lock and continue triggering exit 1 on every subsequent check until fixed and re-locked"
+        },
+        {
+          "source": "src/core/line_core.py",
+          "quote": "    if status in GATE_BLOCK_STATUSES:\n        return \"broken\""
+        },
+        {
+          "source": "src/system/cli.py",
+          "quote": "args.python, repo_io.run_subprocess, runner=args.runner, timeout_s=args.timeout,"
+        }
+      ]
+    }
+  ],
+  "ai_findings": [
+    {
+      "summary": "The round brief says ModuleImportFailure entries reach load_errors. In this code they do not. unittest's discover and loadTestsFromNames wrap import failures in unittest.loader._FailedTest, which is a TestCase subclass. That test runs, so stopTest records its id and the res.errors loop skips it. The import failure becomes a FAILED_AT_LOCK chain (lock exit 1, lock written, then BROKEN_LINE on later checks per HD-06) instead of PROBE_ERROR (exit 3). The outcome is still fail-closed, so this is non-blocking. It does differ from the pytest path, where collect errors go to load_errors and give exit 3. Suggested fix: also add loader.errors, or any test id starting with unittest.loader._FailedTest, to load_errors.",
+      "blocking": false,
+      "citations": [
+        {
+          "source": "src/supply/python/py_probe.py",
+          "quote": "suite = loader.discover(tests_dir)"
+        },
+        {
+          "source": "src/supply/python/py_probe.py",
+          "quote": "tid = test.id()"
+        },
+        {
+          "source": "src/supply/python/py_probe.py",
+          "quote": "def pytest_collectreport(self, report):"
+        }
+      ]
+    },
+    {
+      "summary": "Edge case in addSkip. When a test calls self.skipTest() inside the test method, Python 3.12 TestCase.run still runs tearDown and doCleanups afterwards. That code can add prod hits again after addSkip cleared them, and stopTest then records the test as PASS. A skipped test could be SEALED on spots touched only by tearDown or cleanups. The impact is conservative: those spots will cause a rerun if they change. Non-blocking. Suggested fix: set a _skipped flag in addSkip and clear hits or force UNLINKED in stopTest.",
+      "blocking": false,
+      "citations": [
+        {
+          "source": "src/supply/python/py_probe.py",
+          "quote": "def addSkip(self, test, reason):"
+        },
+        {
+          "source": "src/supply/python/py_probe.py",
+          "quote": "def stopTest(self, test):"
+        }
+      ]
+    },
+    {
+      "summary": "No E2E test covers the PROBE_ERROR path of check --run (reseal_after_rerun with non-empty load_errors). The code path is correct on inspection: cli sets error_kind to PROBE_ERROR, which gives exit 3, and no lock is written. Non-blocking; a regression test is recommended for v0.1.x.",
+      "blocking": false,
+      "citations": [
+        {
+          "source": "src/system/cli.py",
+          "quote": "err_kind = resealed[\"status\"] if resealed[\"status\"] in (\"TIMEOUT\", \"MISSING_RUNNER\", \"PROBE_ERROR\") else None"
+        }
+      ]
+    }
+  ],
+  "unchecked": [
+    {
+      "item": "Tier-1 bwrap blind-test receipts: 219/219 passed (169 Core + 50 Supply) across 10 sealed units",
+      "reason": "This audit is static and no tools were executed. The figures match acceptance.json but were not re-run."
+    },
+    {
+      "item": "Complexity bounds: CC <= 6, nesting <= 3, <= 25 lines per function in the 6 Core units",
+      "reason": "No complexity analyzer was run. Some functions, e.g. _PROBE_BOOTSTRAP's ProbeResult and cli.main, are outside Core and not bound by this rule."
+    },
+    {
+      "item": "python3 -m unittest tests/test_zhizone_e2e.py -v: 5/5 PASS in 2.91s",
+      "reason": "Not executed in this audit. The test content was inspected and matches every claimed step."
+    },
+    {
+      "item": "zhiyi verify --preset guided --json: exit_code=0, invariant_violations=[], zhiyilink:check in checked_scope",
+      "reason": "Not executed; the receipt is operator-reported."
+    },
+    {
+      "item": "zhiyimap dogfood: 369 SEALED / 1 UNLINKED, 1416 spots (1332 LIT / 84 DARK), 223.3KB lock, 467ms check",
+      "reason": "Not reproducible statically. The SEALED count matches acceptance.json."
+    },
+    {
+      "item": "System files are <= 150 lines each",
+      "reason": "Line counts were not measured. test_04 enforces this at runtime."
+    }
+  ],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "structure_map.md",
+      "quote": "`3` (`system_error`): `MISSING_RUNNER` (always `3` in both `guided` and `strict`), `TIMEOUT`, `PROBE_ERROR` (non-empty `load_errors` from probe)"
+    },
+    {
+      "source": "src/supply/python/py_probe.py",
+      "quote": "if not isinstance(err_test, unittest.TestCase) or err_test.id() not in recorded_ids:"
+    },
+    {
+      "source": "tests/test_zhizone_e2e.py",
+      "quote": "self.assertEqual(env[\"data\"][\"error_kind\"], \"PROBE_ERROR\")"
+    },
+    {
+      "source": "acceptance.json",
+      "quote": "\"zhiyimap_real_repo_sealed\": 369"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/env_core/spec.md",
+      "quote": "When `provided_keys` is non-empty, compute sorted `missing_keys` (`required - provided`) and sorted `unused_keys` (`provided - required`); when `provided_keys` is empty, both `missing_keys` and `unused_keys` are `[]`."
+    },
+    {
+      "source": "units/env_core/design.md",
+      "quote": "Computes `missing = sorted(required - provided) if provided else []` and `unused = sorted(provided - required) if provided else []`."
+    }
+  ]
+}

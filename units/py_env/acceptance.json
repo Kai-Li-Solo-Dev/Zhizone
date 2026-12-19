@@ -1,0 +1,12 @@
+{
+  "unit": "py_env",
+  "cases": [
+    {
+      "id": "ACC-PYENV-01",
+      "spec_id": "SPEC-PYENV-03",
+      "kind": "executable",
+      "command": "python3 -m unittest tests/test_zhizone_e2e.py -v",
+      "description": "Verify py_env extracts required/dynamic env reads from shared AST cache and provided keys from .env* files with zero secret values."
+    }
+  ]
+}

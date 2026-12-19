@@ -1,0 +1,49 @@
+{
+  "role": "co_auditor",
+  "verdict": "FLAG",
+  "rule_findings": [
+    {
+      "summary": "Contradiction between `build_repo_map` deduplication logic and `_merge_node_spots` error handling regarding identical hashes.",
+      "blocking": true,
+      "citations": [
+        {
+          "source": "units/map_core/spec.md",
+          "quote": "rejecting duplicate `spot_id` with conflicting hashes via `ValueError` (identical duplicate hashes are deduplicated)."
+        },
+        {
+          "source": "units/map_core/design.md",
+          "quote": "_merge_node_spots(spot_table: dict[str, str], spots: dict[str, str]) -> None — merges spots into `spot_table`, raising `ValueError` on conflicting hash for an existing `spot_id`."
+        }
+      ]
+    }
+  ],
+  "ai_findings": [
+    {
+      "summary": "The design for `_merge_node_spots` does not explicitly define 'conflicting' as 'different'. If it raises `ValueError` on any existing `spot_id` regardless of hash equality, it violates the `build_repo_map` requirement to deduplicate identical hashes.",
+      "blocking": true,
+      "citations": [
+        {
+          "source": "units/map_core/design.md",
+          "quote": "_merge_node_spots(spot_table: dict[str, str], spots: dict[str, str]) -> None — merges spots into `spot_table`, raising `ValueError` on conflicting hash for an existing `spot_id`."
+        }
+      ]
+    }
+  ],
+  "unchecked": [
+    {
+      "item": "Deterministic sorting of `added_spots`",
+      "reason": "The design mentions 'deterministically sorted plain dict' but doesn't specify the sort key for `added_spots` (e.g., alphabetical) in the helper logic."
+    }
+  ],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/map_core/spec.md",
+      "quote": "rejecting duplicate `spot_id` with conflicting hashes via `ValueError` (identical duplicate hashes are deduplicated)."
+    },
+    {
+      "source": "units/map_core/design.md",
+      "quote": "_merge_node_spots(spot_table: dict[str, str], spots: dict[str, str]) -> None — merges spots into `spot_table`, raising `ValueError` on conflicting hash for an existing `spot_id`."
+    }
+  ]
+}

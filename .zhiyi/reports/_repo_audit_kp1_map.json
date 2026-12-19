@@ -1,0 +1,108 @@
+{
+  "role": "overall_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [
+    {
+      "summary": "`check --run` 的 re-seal 敘述寫成由 `line_core` 更新 `lock.json`，但 `line_core` 屬於 zero-I/O Core，而 atomic lock 寫入歸 `repo_io`。建議改寫為：`line_core` 回傳新的 LockFile dict，由 `cli` 交給 `repo_io` 做 atomic 寫入，以免實作時把 I/O 漏進 Core。這只是措辭精確化，與 HD-04 行為一致，不構成阻擋。",
+      "blocking": false,
+      "citations": [
+        {
+          "source": "structure_map.md",
+          "quote": "`line_core` updates `lock.json` and returns `CLEAN` (exit `0`)"
+        },
+        {
+          "source": "structure_map.md",
+          "quote": "atomic `.zhizone/lock.json` I/O"
+        },
+        {
+          "source": "structure_map.md",
+          "quote": "pure stdlib Python, zero I/O"
+        }
+      ]
+    },
+    {
+      "summary": "`check --run` 的部分失敗路徑未明寫：rerun 後若仍有 FAILED/MOCK_CUT，是否仍部分 re-seal 已通過的 chains，以及回傳的 exit code。依 HD-04/HD-06 可推得應為 `BROKEN_LINE`（exit 1），但 partial re-seal 的語意（只更新通過者，或整份不寫）仍建議在 `line_core` spec 補一句。",
+      "blocking": false,
+      "citations": [
+        {
+          "source": "structure_map.md",
+          "quote": "re-seals via `line_core` (`HD-04`)"
+        },
+        {
+          "source": "structure_map.md",
+          "quote": "partial re-seal support for `check --run` (`HD-04`)"
+        }
+      ]
+    },
+    {
+      "summary": "acceptance.json 目前未覆蓋幾項已簽署的行為：HD-04 `check --run` 全通過後 re-seal 回 exit 0、HD-05 `BROKEN_LINE` 與 `DARK_MODIFIED` 同時發生時的優先序（且 `dark_modified` 仍要填滿）、HD-06 `FAILED_AT_LOCK`/`MOCK_CUT` 在後續 check 持續回 exit 1，以及 corrupted `lock.json` 回 exit 2。此外 `branch_edit_unlinked_rerun_tests` 只有在 `--run` 下才有意義，建議標明是哪個指令。以上都不阻擋 gate_map，建議 gate_diff 前補齊對應 case。",
+      "blocking": false,
+      "citations": [
+        {
+          "source": "acceptance.json",
+          "quote": "branch_edit_unlinked_rerun_tests"
+        },
+        {
+          "source": "acceptance.json",
+          "quote": "clean_check_test_runs"
+        },
+        {
+          "source": "structure_map.md",
+          "quote": "When `BROKEN_LINE` and `DARK_MODIFIED` both occur, `status` is `\"BROKEN_LINE\"` and `dark_modified` is still populated in full."
+        }
+      ]
+    },
+    {
+      "summary": "Glue 擴張預警：map 只登記 12 個 unit 檔，但可安裝的 3-command CLI 通常還需要 package `__init__.py`、`__main__.py` 或 `pyproject.toml` 的 console entry point，這些都未登記。建議在 map 明列，或宣告為允許的 packaging 檔案，避免 gate_diff 時被判成未登記檔案。另外 `cli` 要依賴 11 個 unit、負責 `--run` orchestration，還要讀 `zhizone.toml`，在 `<= 150` lines/file 的限制下偏緊，可能誘發 helper-file 擴張。",
+      "blocking": false,
+      "citations": [
+        {
+          "source": "structure_map.md",
+          "quote": "thin glue `<= 150` lines/file"
+        },
+        {
+          "source": "structure_map.md",
+          "quote": "3-command `argparse` CLI"
+        }
+      ]
+    }
+  ],
+  "unchecked": [
+    {
+      "item": "Step 0 prototype 數據（370 tests、578 ms、29.37s 等）",
+      "reason": "gate_map 模式只提供文件，無法驗證 prototype 實測結果，因此照原文接受"
+    },
+    {
+      "item": "guard_scope / zhiyilink / zhiyienv / zhiyimap_diff / expansion_guard FactEnvelopes",
+      "reason": "gate_map 模式未提供 diff 與工具輸出，屬於 gate_diff 範圍"
+    },
+    {
+      "item": "py_probe inline temp bootstrap 的實作方式",
+      "reason": "map 未說明是寫入 tempdir 還是用 `python -c` 傳入。若寫入 tempdir，需在 gate_diff 確認有清理且未在 repo 內落檔"
+    },
+    {
+      "item": "lock 遇到 TIMEOUT 時的部分結果處理",
+      "reason": "map 只定義 exit 3，未說明 timeout 時是否寫出部分 lock，需在 line_core 或 cli 的 spec 檢查"
+    }
+  ],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "structure_map.md",
+      "quote": "Supply NEVER imports System — signed `HD-02`"
+    },
+    {
+      "source": "structure_map.md",
+      "quote": "`3` (`system_error`): `MISSING_RUNNER` (always `3` in both `guided` and `strict`), `TIMEOUT`, or OS/I/O failure."
+    },
+    {
+      "source": ".zhiyi/decisions.json",
+      "quote": "\"status\": \"confirmed\""
+    },
+    {
+      "source": "zhiyi.toml",
+      "quote": "preset = \"guided\""
+    }
+  ]
+}

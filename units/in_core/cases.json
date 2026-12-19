@@ -1,0 +1,360 @@
+{
+  "unit": "in_core",
+  "cases": [
+    {
+      "id": "CASE-01",
+      "function": "normalize_rel_path",
+      "args": [".\\src\\core\\in_core.py"],
+      "kwargs": {},
+      "expected": "src/core/in_core.py",
+      "raises": null
+    },
+    {
+      "id": "CASE-02",
+      "function": "normalize_rel_path",
+      "args": ["././src//./a.py"],
+      "kwargs": {},
+      "expected": "src/a.py",
+      "raises": null
+    },
+    {
+      "id": "CASE-03",
+      "function": "normalize_rel_path",
+      "args": [""],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-04",
+      "function": "normalize_rel_path",
+      "args": [123],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-05",
+      "function": "normalize_rel_path",
+      "args": ["/etc/passwd"],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-06",
+      "function": "normalize_rel_path",
+      "args": ["C:\\Users\\kai\\app.py"],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-07",
+      "function": "normalize_rel_path",
+      "args": ["src/../secrets.py"],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-08",
+      "function": "normalize_rel_path",
+      "args": ["./."],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-09",
+      "function": "is_in_product_scope",
+      "args": ["src/core/in_core.py"],
+      "kwargs": {},
+      "expected": true,
+      "raises": null
+    },
+    {
+      "id": "CASE-10",
+      "function": "is_in_product_scope",
+      "args": ["units/in_core/spec.md"],
+      "kwargs": {},
+      "expected": false,
+      "raises": null
+    },
+    {
+      "id": "CASE-11",
+      "function": "is_in_product_scope",
+      "args": [".env"],
+      "kwargs": {},
+      "expected": false,
+      "raises": null
+    },
+    {
+      "id": "CASE-12",
+      "function": "is_in_product_scope",
+      "args": ["src/.cache/tmp.py"],
+      "kwargs": {},
+      "expected": false,
+      "raises": null
+    },
+    {
+      "id": "CASE-13",
+      "function": "is_in_product_scope",
+      "args": ["units/in_core/spec.md"],
+      "kwargs": {"skip_dirs": ["build"]},
+      "expected": true,
+      "raises": null
+    },
+    {
+      "id": "CASE-14",
+      "function": "is_in_product_scope",
+      "args": ["src/build"],
+      "kwargs": {},
+      "expected": true,
+      "raises": null
+    },
+    {
+      "id": "CASE-15",
+      "function": "is_test_path",
+      "args": ["tests/helpers.py"],
+      "kwargs": {},
+      "expected": true,
+      "raises": null
+    },
+    {
+      "id": "CASE-16",
+      "function": "is_test_path",
+      "args": ["src/test_in_core.py"],
+      "kwargs": {},
+      "expected": true,
+      "raises": null
+    },
+    {
+      "id": "CASE-17",
+      "function": "is_test_path",
+      "args": ["src/in_core_test.py"],
+      "kwargs": {},
+      "expected": true,
+      "raises": null
+    },
+    {
+      "id": "CASE-18",
+      "function": "is_test_path",
+      "args": ["src/core/in_core.py"],
+      "kwargs": {},
+      "expected": false,
+      "raises": null
+    },
+    {
+      "id": "CASE-19",
+      "function": "is_test_path",
+      "args": ["src/tests/helper.py"],
+      "kwargs": {},
+      "expected": false,
+      "raises": null
+    },
+    {
+      "id": "CASE-20",
+      "function": "validate_file_record",
+      "args": [{"rel_path": ".\\src\\App.py", "ext": ".PY", "text": "x = 1\n", "extra": 99}],
+      "kwargs": {},
+      "expected": {"rel_path": "src/App.py", "ext": ".py", "text": "x = 1\n"},
+      "raises": null
+    },
+    {
+      "id": "CASE-21",
+      "function": "validate_file_record",
+      "args": [["src/a.py", ".py", ""]],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-22",
+      "function": "validate_file_record",
+      "args": [{"rel_path": "src/a.py", "ext": ".py", "text": 42}],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-23",
+      "function": "validate_file_record",
+      "args": [{"rel_path": "src/a.py", "ext": null, "text": ""}],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-24",
+      "function": "validate_lock_schema",
+      "args": [null],
+      "kwargs": {},
+      "expected": {"lock": null, "error": null},
+      "raises": null
+    },
+    {
+      "id": "CASE-25",
+      "function": "validate_lock_schema",
+      "args": [
+        {
+          "schema_version": "1.0.0",
+          "spots": [["src/a.py::f", "abc123", false], ["tests/test_a.py::t", "def456", true]],
+          "chains": {
+            "c1": {"status": "SEALED", "spot_idxs": [0, 1]},
+            "c2": {"status": "UNLINKED", "spot_idxs": []},
+            "c3": {"status": "FAILED_AT_LOCK", "spot_idxs": [0]},
+            "c4": {"status": "MOCK_CUT", "spot_idxs": [1]}
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "lock": {
+          "schema_version": "1.0.0",
+          "spots": [["src/a.py::f", "abc123", false], ["tests/test_a.py::t", "def456", true]],
+          "chains": {
+            "c1": {"status": "SEALED", "spot_idxs": [0, 1]},
+            "c2": {"status": "UNLINKED", "spot_idxs": []},
+            "c3": {"status": "FAILED_AT_LOCK", "spot_idxs": [0]},
+            "c4": {"status": "MOCK_CUT", "spot_idxs": [1]}
+          }
+        },
+        "error": null
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-26",
+      "function": "validate_lock_schema",
+      "args": ["not-a-dict"],
+      "kwargs": {},
+      "expected": {"lock": null, "error": "lock must be a dict"},
+      "raises": null
+    },
+    {
+      "id": "CASE-27",
+      "function": "validate_lock_schema",
+      "args": [{"schema_version": "2.0.0", "spots": [], "chains": {}}],
+      "kwargs": {},
+      "expected": {"lock": null, "error": "unsupported or missing lock schema_version"},
+      "raises": null
+    },
+    {
+      "id": "CASE-28",
+      "function": "validate_lock_schema",
+      "args": [{"schema_version": "1.0.0", "spots": [["src/a.py::f", "abc", 1]], "chains": {}}],
+      "kwargs": {},
+      "expected": {"lock": null, "error": "each spot must be [str, str, bool]"},
+      "raises": null
+    },
+    {
+      "id": "CASE-29",
+      "function": "validate_lock_schema",
+      "args": [
+        {
+          "schema_version": "1.0.0",
+          "spots": [["src/a.py::f", "abc", false]],
+          "chains": {"c1": {"status": "SEALED", "spot_idxs": [true]}}
+        }
+      ],
+      "kwargs": {},
+      "expected": {"lock": null, "error": "invalid chain entry in lock 'chains'"},
+      "raises": null
+    },
+    {
+      "id": "CASE-30",
+      "function": "normalize_intake",
+      "args": [
+        [
+          {"rel_path": "./src/app.py", "ext": ".PY", "text": "def f(): pass\n"},
+          {"rel_path": "units/in_core/spec.md", "ext": ".MD", "text": "# spec"},
+          {"rel_path": ".git/HEAD", "ext": "", "text": "ref: refs/heads/main"}
+        ],
+        [
+          {"rel_path": ".env", "ext": "", "text": "KEY=1"},
+          {"rel_path": "units/in_core/spec.md", "ext": ".MD", "text": "# spec"},
+          {"rel_path": "custom/manifest.toml", "ext": ".TOML", "text": "[a]\n"}
+        ]
+      ],
+      "kwargs": {
+        "old_lock": {
+          "schema_version": "1.0.0",
+          "spots": [["src/app.py::f", "h1", false]],
+          "chains": {"c1": {"status": "SEALED", "spot_idxs": [0]}}
+        },
+        "read_errors": ["unreadable: bin/blob.dat"]
+      },
+      "expected": {
+        "code_files": [
+          {"rel_path": "src/app.py", "ext": ".py", "text": "def f(): pass\n"}
+        ],
+        "meta_files": [
+          {"rel_path": ".env", "ext": "", "text": "KEY=1"},
+          {"rel_path": "units/in_core/spec.md", "ext": ".md", "text": "# spec"},
+          {"rel_path": "custom/manifest.toml", "ext": ".toml", "text": "[a]\n"}
+        ],
+        "dropped_code_count": 2,
+        "skipped_or_missing": ["unreadable: bin/blob.dat"],
+        "lock": {
+          "schema_version": "1.0.0",
+          "spots": [["src/app.py::f", "h1", false]],
+          "chains": {"c1": {"status": "SEALED", "spot_idxs": [0]}}
+        },
+        "lock_error": null
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-31",
+      "function": "normalize_intake",
+      "args": [
+        [{"rel_path": "src/a.py", "ext": ".py", "text": ""}],
+        []
+      ],
+      "kwargs": {
+        "old_lock": {"schema_version": "1.0.0", "spots": [], "chains": {"c1": {"status": "BOGUS", "spot_idxs": []}}}
+      },
+      "expected": {
+        "code_files": [{"rel_path": "src/a.py", "ext": ".py", "text": ""}],
+        "meta_files": [],
+        "dropped_code_count": 0,
+        "skipped_or_missing": [],
+        "lock": null,
+        "lock_error": "invalid chain entry in lock 'chains'"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-32",
+      "function": "normalize_intake",
+      "args": [[], []],
+      "kwargs": {},
+      "expected": {
+        "code_files": [],
+        "meta_files": [],
+        "dropped_code_count": 0,
+        "skipped_or_missing": [],
+        "lock": null,
+        "lock_error": null
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-33",
+      "function": "normalize_intake",
+      "args": [{"not": "a list"}, []],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-34",
+      "function": "normalize_intake",
+      "args": [[], []],
+      "kwargs": {"read_errors": [""]},
+      "expected": null,
+      "raises": "ValueError"
+    }
+  ]
+}

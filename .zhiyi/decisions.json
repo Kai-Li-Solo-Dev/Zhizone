@@ -1,0 +1,62 @@
+[
+  {
+    "id": "HD-01",
+    "scope": "repo",
+    "topic": "Supply units declare wanted_patterns; repo_io fetches code_files plus declared meta_files; in_core validates and reports skipped/missing without hardcoding filenames",
+    "fingerprint": "2e208dde544e3b84",
+    "status": "confirmed",
+    "resolution": "Supply units declare wanted_patterns; repo_io fetches code_files plus declared meta_files; in_core validates and reports skipped/missing without hardcoding filenames",
+    "actor": "human",
+    "round": 1
+  },
+  {
+    "id": "HD-02",
+    "scope": "repo",
+    "topic": "cli injects subprocess runner callable into py_probe to preserve strict one-way System -> Supply -> Core layering",
+    "fingerprint": "8c17aaeb3629648b",
+    "status": "confirmed",
+    "resolution": "cli injects subprocess runner callable into py_probe to preserve strict one-way System -> Supply -> Core layering",
+    "actor": "human",
+    "round": 1
+  },
+  {
+    "id": "HD-03",
+    "scope": "repo",
+    "topic": "DARK_MODIFIED exits 0 in guided and 1 in strict; MISSING_RUNNER always exits 3 (system_error)",
+    "fingerprint": "08a54cb7b80be34f",
+    "status": "confirmed",
+    "resolution": "DARK_MODIFIED exits 0 in guided and 1 in strict; MISSING_RUNNER always exits 3 (system_error)",
+    "actor": "human",
+    "round": 1
+  },
+  {
+    "id": "HD-04",
+    "scope": "repo",
+    "topic": "Default zhizone check runs 0 tests and reports broken+unlinked list (exit 1 if broken); zhizone check --run has cli invoke py_probe only on broken+unlinked and auto-reseals lock.json returning exit 0 if all pass",
+    "fingerprint": "0332884ed14681f0",
+    "status": "confirmed",
+    "resolution": "Default zhizone check runs 0 tests and reports broken+unlinked list (exit 1 if broken); zhizone check --run has cli invoke py_probe only on broken+unlinked and auto-reseals lock.json returning exit 0 if all pass",
+    "actor": "human",
+    "round": 1
+  },
+  {
+    "id": "HD-05",
+    "scope": "repo",
+    "topic": "Single check status priority is strictly NO_LOCK > BROKEN_LINE > DARK_MODIFIED > CLEAN while always populating dark_modified list",
+    "fingerprint": "2c4dfe2b87f019a1",
+    "status": "confirmed",
+    "resolution": "Single check status priority is strictly NO_LOCK > BROKEN_LINE > DARK_MODIFIED > CLEAN while always populating dark_modified list",
+    "actor": "human",
+    "round": 1
+  },
+  {
+    "id": "HD-06",
+    "scope": "repo",
+    "topic": "FAILED_AT_LOCK and MOCK_CUT trigger exit 1 on lock and continue triggering exit 1 on every subsequent check until fixed and re-locked",
+    "fingerprint": "1cac40a7698e893f",
+    "status": "confirmed",
+    "resolution": "FAILED_AT_LOCK and MOCK_CUT trigger exit 1 on lock and continue triggering exit 1 on every subsequent check until fixed and re-locked",
+    "actor": "human",
+    "round": 1
+  }
+]

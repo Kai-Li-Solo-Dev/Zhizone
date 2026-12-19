@@ -1,0 +1,381 @@
+{
+  "unit": "py_link",
+  "cases": [
+    {
+      "id": "CASE-01",
+      "function": "extract_python_links_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "import os\nimport os.path\nfrom sys import path\n"
+          }
+        ],
+        []
+      ],
+      "kwargs": {},
+      "expected": {
+        "raw_edges": [
+          {
+            "from": "src/a.py",
+            "to": "os",
+            "kind": "direct"
+          },
+          {
+            "from": "src/a.py",
+            "to": "os.path",
+            "kind": "direct"
+          },
+          {
+            "from": "src/a.py",
+            "to": "sys",
+            "kind": "direct"
+          }
+        ],
+        "declared_files": []
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-02",
+      "function": "extract_python_links_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "pkg/a.py",
+            "ext": ".py",
+            "text": "from . import sibling\nfrom .mod import x\n"
+          }
+        ],
+        []
+      ],
+      "kwargs": {},
+      "expected": {
+        "raw_edges": [
+          {
+            "from": "pkg/a.py",
+            "to": ".",
+            "kind": "direct"
+          },
+          {
+            "from": "pkg/a.py",
+            "to": "mod",
+            "kind": "direct"
+          }
+        ],
+        "declared_files": []
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-03",
+      "function": "extract_python_links_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "def f():\n    helper()\n    print('x')\n"
+          }
+        ],
+        []
+      ],
+      "kwargs": {},
+      "expected": {
+        "raw_edges": [
+          {
+            "from": "src/a.py::f",
+            "to": "helper",
+            "kind": "direct"
+          },
+          {
+            "from": "src/a.py::f",
+            "to": "print",
+            "kind": "direct"
+          }
+        ],
+        "declared_files": []
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-04",
+      "function": "extract_python_links_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "class C:\n    def m(self):\n        helper()\n        self.foo()\n        obj.bar()\n        get_obj().baz()\n"
+          }
+        ],
+        []
+      ],
+      "kwargs": {},
+      "expected": {
+        "raw_edges": [
+          {
+            "from": "src/a.py::C.m",
+            "to": "<expr>.baz",
+            "kind": "opaque"
+          },
+          {
+            "from": "src/a.py::C.m",
+            "to": "get_obj",
+            "kind": "direct"
+          },
+          {
+            "from": "src/a.py::C.m",
+            "to": "helper",
+            "kind": "direct"
+          },
+          {
+            "from": "src/a.py::C.m",
+            "to": "obj.bar",
+            "kind": "opaque"
+          },
+          {
+            "from": "src/a.py::C.m",
+            "to": "self.foo",
+            "kind": "opaque"
+          }
+        ],
+        "declared_files": []
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-05",
+      "function": "extract_python_links_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "init()\n"
+          }
+        ],
+        []
+      ],
+      "kwargs": {},
+      "expected": {
+        "raw_edges": [
+          {
+            "from": "src/a.py::<module>",
+            "to": "init",
+            "kind": "direct"
+          }
+        ],
+        "declared_files": []
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-06",
+      "function": "extract_python_links_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "def f():\n    funcs[0]()\n"
+          }
+        ],
+        []
+      ],
+      "kwargs": {},
+      "expected": {
+        "raw_edges": [
+          {
+            "from": "src/a.py::f",
+            "to": "<dynamic>",
+            "kind": "opaque"
+          }
+        ],
+        "declared_files": []
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-07",
+      "function": "extract_python_links_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/cli.py",
+            "ext": ".py",
+            "text": "def main():\n    parser.add_parser('build')\n"
+          }
+        ],
+        []
+      ],
+      "kwargs": {},
+      "expected": {
+        "raw_edges": [
+          {
+            "from": "src/cli.py",
+            "to": "cli:build",
+            "kind": "cli"
+          },
+          {
+            "from": "src/cli.py::main",
+            "to": "parser.add_parser",
+            "kind": "opaque"
+          }
+        ],
+        "declared_files": []
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-08",
+      "function": "extract_python_links_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "import os\n"
+          }
+        ],
+        [
+          {
+            "rel_path": "structure_map.md",
+            "ext": ".md",
+            "text": "See `src/a.py` and `./src/b.py`"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "raw_edges": [
+          {
+            "from": "src/a.py",
+            "to": "os",
+            "kind": "direct"
+          },
+          {
+            "from": "structure_map.md",
+            "to": "src/a.py",
+            "kind": "spec"
+          },
+          {
+            "from": "structure_map.md",
+            "to": "src/b.py",
+            "kind": "spec"
+          }
+        ],
+        "declared_files": [
+          "src/a.py",
+          "src/b.py"
+        ]
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-09",
+      "function": "extract_python_links_from_sources",
+      "args": [
+        [],
+        [
+          {
+            "rel_path": "units/foo/spec.md",
+            "ext": ".md",
+            "text": "Uses `src/x.py`"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "raw_edges": [
+          {
+            "from": "units/foo/spec.md",
+            "to": "src/x.py",
+            "kind": "spec"
+          }
+        ],
+        "declared_files": [
+          "src/x.py"
+        ]
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-10",
+      "function": "extract_python_links_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/b.py",
+            "ext": ".py",
+            "text": "import os\n"
+          },
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "import os\nimport os\nfrom sys import path\n"
+          }
+        ],
+        [
+          {
+            "rel_path": "structure_map.md",
+            "ext": ".md",
+            "text": "`src/a.py` `src/a.py`"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "raw_edges": [
+          {
+            "from": "src/a.py",
+            "to": "os",
+            "kind": "direct"
+          },
+          {
+            "from": "src/a.py",
+            "to": "sys",
+            "kind": "direct"
+          },
+          {
+            "from": "src/b.py",
+            "to": "os",
+            "kind": "direct"
+          },
+          {
+            "from": "structure_map.md",
+            "to": "src/a.py",
+            "kind": "spec"
+          }
+        ],
+        "declared_files": [
+          "src/a.py"
+        ]
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-11",
+      "function": "extract_python_links_from_sources",
+      "args": [
+        "not-a-list",
+        []
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-12",
+      "function": "extract_python_links",
+      "args": [
+        "not-a-dict",
+        []
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    }
+  ]
+}

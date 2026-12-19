@@ -1,0 +1,116 @@
+name: "Zhizone Incremental Verification"
+description: "Deterministic 4-stage incremental verification engine for Python repos (lock, static check, and targeted test reruns)."
+author: "Kai-Li-Solo-Dev"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  command:
+    description: "Zhizone command to run: check, lock, or status."
+    required: false
+    default: "check"
+  repo:
+    description: "Target repository root path."
+    required: false
+    default: "."
+  run:
+    description: "For 'check': re-run broken + unlinked tests and auto-reseal lock.json if all pass."
+    required: false
+    default: "false"
+  strict:
+    description: "Treat DARK_MODIFIED as gate_block (exit 1) instead of warning (exit 0)."
+    required: false
+    default: "false"
+  only:
+    description: "For 'check': inspect a single static stage (map, link, or env)."
+    required: false
+    default: ""
+  python:
+    description: "Python executable used to run target repo tests (defaults to runner Python)."
+    required: false
+    default: ""
+  runner:
+    description: "Test runner: auto, pytest, or unittest."
+    required: false
+    default: "auto"
+  timeout:
+    description: "Subprocess timeout in seconds (must be > 0)."
+    required: false
+    default: "120"
+  json:
+    description: "Print full FactEnvelope JSON to stdout instead of concise human summary."
+    required: false
+    default: "false"
+
+outputs:
+  status:
+    description: "Zhizone envelope status (clean, gate_block, usage_error, or system_error)."
+    value: ${{ steps.run-zhizone.outputs.status }}
+  exit-code:
+    description: "Zhizone exit code (0, 1, 2, or 3)."
+    value: ${{ steps.run-zhizone.outputs.exit-code }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: run-zhizone
+      shell: python
+      env:
+        ZHIZONE_ACTION_PATH: ${{ github.action_path }}
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_REPO: ${{ inputs.repo }}
+        INPUT_RUN: ${{ inputs.run }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_ONLY: ${{ inputs.only }}
+        INPUT_PYTHON: ${{ inputs.python }}
+        INPUT_RUNNER: ${{ inputs.runner }}
+        INPUT_TIMEOUT: ${{ inputs.timeout }}
+        INPUT_JSON: ${{ inputs.json }}
+      run: |
+        import json, os, subprocess, sys
+
+        cmd = os.environ["INPUT_COMMAND"].strip() or "check"
+        argv = [sys.executable, "-m", "zhizone", cmd, "--repo", os.environ["INPUT_REPO"], "--json"]
+        if os.environ["INPUT_STRICT"].lower() == "true":
+            argv.append("--strict")
+        if os.environ["INPUT_RUNNER"]:
+            argv.extend(["--runner", os.environ["INPUT_RUNNER"]])
+        if os.environ["INPUT_TIMEOUT"]:
+            argv.extend(["--timeout", os.environ["INPUT_TIMEOUT"]])
+        if os.environ["INPUT_PYTHON"]:
+            argv.extend(["--python", os.environ["INPUT_PYTHON"]])
+        if cmd == "check":
+            if os.environ["INPUT_RUN"].lower() == "true":
+                argv.append("--run")
+            if os.environ["INPUT_ONLY"]:
+                argv.extend(["--only", os.environ["INPUT_ONLY"]])
+
+        env = dict(os.environ)
+        ap = os.environ["ZHIZONE_ACTION_PATH"]
+        env["PYTHONPATH"] = ap + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+        res = subprocess.run(argv, env=env, capture_output=True, text=True)
+
+        status = "system_error"
+        if res.stdout.strip():
+            try:
+                envelope = json.loads(res.stdout)
+                status = str(envelope.get("status", status))
+                if os.environ["INPUT_JSON"].lower() == "true":
+                    print(res.stdout.rstrip())
+                else:
+                    sys.path.insert(0, ap)
+                    from zhizone.core import out_core
+                    print(out_core.render_human_summary(envelope))
+            except Exception:
+                print(res.stdout.rstrip())
+        if res.stderr.strip():
+            print(res.stderr.rstrip(), file=sys.stderr)
+
+        gh_out = os.environ.get("GITHUB_OUTPUT")
+        if gh_out:
+            with open(gh_out, "a", encoding="utf-8") as fh:
+                fh.write(f"status={status}\n")
+                fh.write(f"exit-code={res.returncode}\n")
+
+        raise SystemExit(res.returncode)

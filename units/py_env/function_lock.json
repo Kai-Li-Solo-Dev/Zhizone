@@ -1,0 +1,18 @@
+[
+  {"name": "extract_python_env", "kind": "public", "cc": 3, "nesting": 1, "lines": 7},
+  {"name": "extract_python_env_from_sources", "kind": "public", "cc": 3, "nesting": 1, "lines": 7},
+  {"name": "_collect_ast_signals", "kind": "helper", "cc": 4, "nesting": 2, "lines": 8},
+  {"name": "_valid_ast_items", "kind": "helper", "cc": 3, "nesting": 1, "lines": 2},
+  {"name": "_node_signal", "kind": "helper", "cc": 4, "nesting": 1, "lines": 6},
+  {"name": "_is_env_call", "kind": "helper", "cc": 4, "nesting": 1, "lines": 9},
+  {"name": "_is_os_environ", "kind": "helper", "cc": 3, "nesting": 1, "lines": 6},
+  {"name": "_is_os_name", "kind": "helper", "cc": 2, "nesting": 0, "lines": 2},
+  {"name": "_is_environ_subscript", "kind": "helper", "cc": 3, "nesting": 1, "lines": 6},
+  {"name": "_extract_call_signal", "kind": "helper", "cc": 5, "nesting": 3, "lines": 8},
+  {"name": "_extract_subscript_signal", "kind": "helper", "cc": 4, "nesting": 2, "lines": 7},
+  {"name": "_collect_meta_signals", "kind": "helper", "cc": 2, "nesting": 1, "lines": 5},
+  {"name": "_meta_item_signals", "kind": "helper", "cc": 6, "nesting": 2, "lines": 16},
+  {"name": "_is_env_file", "kind": "helper", "cc": 2, "nesting": 0, "lines": 3},
+  {"name": "_parse_env_line", "kind": "helper", "cc": 6, "nesting": 1, "lines": 12},
+  {"name": "_dedupe_and_sort", "kind": "helper", "cc": 3, "nesting": 2, "lines": 11}
+]

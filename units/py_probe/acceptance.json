@@ -1,0 +1,12 @@
+{
+  "unit": "py_probe",
+  "cases": [
+    {
+      "id": "ACC-PYPROBE-01",
+      "spec_id": "SPEC-PYPROBE-06",
+      "kind": "executable",
+      "command": "python3 -m unittest tests/test_zhizone_e2e.py -v",
+      "description": "Verify py_probe runs pytest/unittest under sys.monitoring via injected run_subprocess without src.system imports and maps line hits to Spots."
+    }
+  ]
+}

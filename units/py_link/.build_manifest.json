@@ -1,0 +1,13 @@
+{
+  "unit": "py_link",
+  "shipped_path": "zhizone/supply/python/py_link.py",
+  "shipped_sha256": "b2e8750b395992e35f48170e2eb7e3f2b2c265f6c561a28170f2f5b6c09d1c19",
+  "spec_sha256": "2d8e480761ce592ac6f9fdc68acbf56b93575a6de063da8d50beb708ff700d95",
+  "design_sha256": "9372085c60c91d1fce6cd56c7ab55a4522a3251652308589041029877a3bf596",
+  "cases_sha256": "5c38c2dec7c906f3d25f8bdef2d0b21bf81b5b8a43cad8adb9e333e6aae8d393",
+  "tests_passed": 12,
+  "tests_total": 12,
+  "max_cc": 6,
+  "max_nesting": 2,
+  "max_non_empty_lines": 13
+}

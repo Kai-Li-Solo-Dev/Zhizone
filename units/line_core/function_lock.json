@@ -1,0 +1,212 @@
+[
+  {
+    "name": "_require_dict",
+    "kind": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_require_nonempty_str",
+    "kind": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_require_int_list",
+    "kind": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 7
+  },
+  {
+    "name": "_validate_repo_map",
+    "kind": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 3
+  },
+  {
+    "name": "_validate_env_report",
+    "kind": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 5
+  },
+  {
+    "name": "_validate_probe_result",
+    "kind": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 2
+  },
+  {
+    "name": "_validate_lock",
+    "kind": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 7
+  },
+  {
+    "name": "_validate_link_graph",
+    "kind": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 2
+  },
+  {
+    "name": "_has_missing_runner",
+    "kind": "helper",
+    "cc": 2,
+    "nesting": 0,
+    "lines": 3
+  },
+  {
+    "name": "_get_traces",
+    "kind": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 5
+  },
+  {
+    "name": "_extract_runner",
+    "kind": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 5
+  },
+  {
+    "name": "_filter_valid_hits",
+    "kind": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 10
+  },
+  {
+    "name": "_classify_trace",
+    "kind": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 8
+  },
+  {
+    "name": "_trace_to_chain",
+    "kind": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 8
+  },
+  {
+    "name": "_count_statuses",
+    "kind": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 7
+  },
+  {
+    "name": "_summarize",
+    "kind": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 13
+  },
+  {
+    "name": "_has_gate_block",
+    "kind": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 2
+  },
+  {
+    "name": "_classify_chain",
+    "kind": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "_check_status",
+    "kind": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_old_spot_ids",
+    "kind": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 7
+  },
+  {
+    "name": "_remap_old_chain",
+    "kind": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 14
+  },
+  {
+    "name": "_merge_chains",
+    "kind": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 12
+  },
+  {
+    "name": "_lit_ids_from_chains",
+    "kind": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 6
+  },
+  {
+    "name": "_compose_lock",
+    "kind": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 9
+  },
+  {
+    "name": "seal_lock",
+    "kind": "public",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 21
+  },
+  {
+    "name": "check_against_lock",
+    "kind": "public",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 21
+  },
+  {
+    "name": "reseal_after_rerun",
+    "kind": "public",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 24
+  },
+  {
+    "name": "_probe_failure_kind",
+    "kind": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 9
+  },
+  {
+    "name": "_has_missing_broken",
+    "kind": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 2
+  },
+  {
+    "name": "_broken_chain_detail",
+    "kind": "private",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 10
+  }
+]

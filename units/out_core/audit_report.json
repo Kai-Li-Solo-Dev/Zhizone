@@ -1,0 +1,18 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/out_core/spec.md",
+      "quote": "`CC <= 6`, `nesting <= 3`, `non-empty lines <= 25` per function"
+    },
+    {
+      "source": "units/out_core/design.md",
+      "quote": "No new public functions and no behavior changes to the 9 locked functions beyond adding `\"PROBE_ERROR\"` and `\"SYSTEM_ERROR\"` to `_is_system_error` and `_SUMMARY` per SPEC-OUT-01 and SPEC-OUT-03."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+name: Zhizone CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Detect a Markdown-only change
+        id: changes
+        shell: bash
+        run: |
+          if ! git rev-parse -q --verify HEAD^1 >/dev/null; then echo "docs_only=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          changed=$(git -c core.quotePath=false diff --name-only HEAD^1 HEAD)
+          echo "$changed"
+          if [ -n "$changed" ] && ! echo "$changed" | grep -qv '\.md$'; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"; echo "Markdown-only change: skipping install and tests."
+          else
+            echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Check relative links in Markdown files
+        run: python .github/scripts/check_md_links.py
+      - name: Install package and pytest
+        if: steps.changes.outputs.docs_only != 'true'
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --no-deps -e .
+          python -m pip install pytest
+      - name: Run 10-unit blind cases and E2E test suite
+        if: steps.changes.outputs.docs_only != 'true'
+        run: |
+          python -c '
+          import importlib, json, pathlib
+          root = pathlib.Path(".")
+          total = 0
+          for cpath in sorted(root.glob("units/*/cases.json")):
+              mod_rel = (cpath.parent / "module_path.txt").read_text(encoding="utf-8").strip()
+              mod_name = mod_rel[:-3].replace("/", ".")
+              mod = importlib.import_module(mod_name)
+              data = json.loads(cpath.read_text(encoding="utf-8"))
+              for c in data["cases"]:
+                  cid = c["id"]
+                  fn = getattr(mod, c["function"])
+                  raises = c.get("raises")
+                  if raises:
+                      try:
+                          fn(*c.get("args", []), **c.get("kwargs", {}))
+                      except Exception as exc:
+                          assert type(exc).__name__ == raises, f"{cpath} {cid}: got {type(exc).__name__}"
+                      else:
+                          raise AssertionError(f"{cpath} {cid}: expected {raises}")
+                  else:
+                      got = fn(*c.get("args", []), **c.get("kwargs", {}))
+                      exp = c["expected"]
+                      assert got == exp, f"{cpath} {cid}: {got!r} != {exp!r}"
+                  total += 1
+          print(f"All {total} blind unit cases passed.")
+          '
+          python -m unittest tests/test_zhizone_e2e.py -v
+      - name: Verify non-editable wheel install and CLI smoke test
+        if: steps.changes.outputs.docs_only != 'true'
+        run: |
+          python -m venv /tmp/zhizone_wheel_venv
+          /tmp/zhizone_wheel_venv/bin/pip install --no-deps .
+          python -c '
+          import pathlib, subprocess, sys, tempfile
+          zbin = "/tmp/zhizone_wheel_venv/bin/zhizone"
+          with tempfile.TemporaryDirectory() as td:
+              repo = pathlib.Path(td)
+              (repo / "src").mkdir(); (repo / "tests").mkdir()
+              (repo / "src" / "__init__.py").write_text("")
+              (repo / "src" / "calc.py").write_text("def mul(a, b=2):\n    return a * b\n")
+              (repo / "tests" / "test_calc.py").write_text("from src.calc import mul\ndef test_mul():\n    assert mul(3) == 6\n")
+              subprocess.run([zbin, "lock", "--repo", ".", "--python", sys.executable, "--runner", "pytest"], cwd=td, check=True)
+              subprocess.run([zbin, "check", "--repo", "."], cwd=td, check=True)
+              (repo / "src" / "calc.py").write_text("def mul(a, b=3):\n    return a * b\n")
+              r = subprocess.run([zbin, "check", "--repo", "."], cwd=td, capture_output=True, text=True)
+              assert r.returncode == 1 and "#/chains/tests~1test_calc.py::test_mul" in r.stdout, r.stdout
+              print(r.stdout.strip())
+          '
+
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.detect.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Detect a Markdown-only change
+        id: detect
+        shell: bash
+        run: |
+          if ! git rev-parse -q --verify HEAD^1 >/dev/null; then echo "docs_only=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          changed=$(git -c core.quotePath=false diff --name-only HEAD^1 HEAD)
+          echo "$changed"
+          if [ -n "$changed" ] && ! echo "$changed" | grep -qv '\.md$'; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  cross-platform:
+    needs: changes
+    runs-on: ${{ (matrix.os == 'macos-latest' && needs.changes.outputs.docs_only == 'true') && 'ubuntu-latest' || matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ github.event_name == 'pull_request' && fromJSON('["macos-latest", "windows-latest"]') || fromJSON('["windows-latest"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Detect a Markdown-only change
+        id: changes
+        shell: bash
+        run: |
+          if ! git rev-parse -q --verify HEAD^1 >/dev/null; then echo "docs_only=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          changed=$(git -c core.quotePath=false diff --name-only HEAD^1 HEAD)
+          echo "$changed"
+          if [ -n "$changed" ] && ! echo "$changed" | grep -qv '\.md$'; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and run cross-platform E2E suite
+        if: steps.changes.outputs.docs_only != 'true'
+        shell: python
+        run: |
+          import subprocess, sys
+          subprocess.run([sys.executable, "-m", "pip", "install", "--upgrade", "pip"], check=True)
+          subprocess.run([sys.executable, "-m", "pip", "install", "--no-deps", "-e", "."], check=True)
+          subprocess.run([sys.executable, "-m", "unittest", "tests/test_zhizone_e2e.py", "-v"], check=True)

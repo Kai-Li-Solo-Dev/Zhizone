@@ -1,0 +1,13 @@
+{
+  "unit": "map_core",
+  "shipped_path": "zhizone/core/map_core.py",
+  "shipped_sha256": "9e099f0b2c912b22d3b0944ea9938a77345f11a552bff2f0c9265cf553787e90",
+  "spec_sha256": "ec91818ac67bbe89a2a9d6f4df579c1d49c824679dd81f850a42c8b285fdd7b8",
+  "design_sha256": "544a2b90998239bea67a8bb52dca6c14cc82d81b780d7935aeb14ba0ae43a938",
+  "cases_sha256": "0854174688d94379cf07def31b07fb42dfcd0df8f10f2ad5287c333a829f517c",
+  "tests_passed": 32,
+  "tests_total": 32,
+  "max_cc": 5,
+  "max_nesting": 2,
+  "max_non_empty_lines": 19
+}

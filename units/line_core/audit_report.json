@@ -1,0 +1,19 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [
+    {
+      "item": "Validation of `env_report` required keys",
+      "reason": "While `SPEC-LINE-01` mentions `env_report` must have a `required_keys` list, the `design.md` helper `_validate_env_report` does not explicitly state it validates the presence of those keys, only that it validates the report and the list."
+    }
+  ],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/line_core/spec.md",
+      "quote": "If `probe_result.get(\"load_errors\")` is a non-empty `list`, fail closed and return `{\"sealed_ok\": False, \"error_kind\": \"PROBE_ERROR\", \"has_gate_block\": False, \"lock\": None, \"summary\": {}}` (never write a 0-chain or partial lock when probe crashed or failed collection)."
+    }
+  ]
+}

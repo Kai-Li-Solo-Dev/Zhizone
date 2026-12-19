@@ -1,0 +1,1592 @@
+{
+  "unit": "line_core",
+  "cases": [
+    {
+      "id": "CASE-01",
+      "function": "seal_lock",
+      "args": [
+        "repo",
+        {
+          "spot_table": {
+            "S1": "h1",
+            "S2": "h2",
+            "S3": "h3",
+            "S4": "h4"
+          }
+        },
+        {},
+        {
+          "required_keys": [
+            "A"
+          ]
+        },
+        {
+          "runner": "pytest",
+          "traces": [
+            {
+              "test_id": "T1",
+              "spots_hit": [
+                "S1",
+                "S1",
+                "S2"
+              ],
+              "env_read": [
+                "A",
+                "B"
+              ],
+              "outcome": "PASS",
+              "mock_cut": false
+            },
+            {
+              "test_id": "T2",
+              "spots_hit": [
+                "S3"
+              ],
+              "env_read": [
+                "B"
+              ],
+              "outcome": "PASS",
+              "mock_cut": false
+            },
+            {
+              "test_id": "T3",
+              "spots_hit": [],
+              "env_read": [],
+              "outcome": "PASS",
+              "mock_cut": false
+            }
+          ]
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "sealed_ok": true,
+        "error_kind": null,
+        "has_gate_block": false,
+        "lock": {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ],
+            [
+              "S3",
+              "h3",
+              true
+            ],
+            [
+              "S4",
+              "h4",
+              false
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0,
+                1
+              ],
+              "env_read": [
+                "A"
+              ],
+              "status": "SEALED"
+            },
+            "T2": {
+              "spot_idxs": [
+                2
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            },
+            "T3": {
+              "spot_idxs": [],
+              "env_read": [],
+              "status": "UNLINKED"
+            }
+          }
+        },
+        "summary": {
+          "prod_spots": 4,
+          "lit_spots": 3,
+          "dark_spots": 1,
+          "tests": 3,
+          "sealed": 2,
+          "unlinked": 1,
+          "failed": 0,
+          "mock_cut": 0
+        }
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-02",
+      "function": "seal_lock",
+      "args": [
+        "repo",
+        {
+          "spot_table": {
+            "S1": "h1"
+          }
+        },
+        {},
+        {
+          "required_keys": []
+        },
+        {
+          "timed_out": true,
+          "traces": []
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "sealed_ok": false,
+        "error_kind": "TIMEOUT",
+        "has_gate_block": false,
+        "lock": null,
+        "summary": {}
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-03",
+      "function": "seal_lock",
+      "args": [
+        "repo",
+        {
+          "spot_table": {
+            "S1": "h1"
+          }
+        },
+        {},
+        {
+          "required_keys": []
+        },
+        {
+          "missing_runner": "pytest",
+          "traces": []
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "sealed_ok": false,
+        "error_kind": "MISSING_RUNNER",
+        "has_gate_block": false,
+        "lock": null,
+        "summary": {}
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-04",
+      "function": "seal_lock",
+      "args": [
+        "repo",
+        {
+          "spot_table": {
+            "S1": "h1"
+          }
+        },
+        {},
+        {
+          "required_keys": []
+        },
+        {
+          "runner": "pytest",
+          "traces": [
+            {
+              "test_id": "T1",
+              "spots_hit": [
+                "S1"
+              ],
+              "env_read": [],
+              "outcome": "FAIL",
+              "mock_cut": false
+            }
+          ]
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "sealed_ok": true,
+        "error_kind": null,
+        "has_gate_block": true,
+        "lock": {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "FAILED_AT_LOCK"
+            }
+          }
+        },
+        "summary": {
+          "prod_spots": 1,
+          "lit_spots": 1,
+          "dark_spots": 0,
+          "tests": 1,
+          "sealed": 0,
+          "unlinked": 0,
+          "failed": 1,
+          "mock_cut": 0
+        }
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-05",
+      "function": "seal_lock",
+      "args": [
+        "repo",
+        {
+          "spot_table": {
+            "S1": "h1"
+          }
+        },
+        {},
+        {
+          "required_keys": []
+        },
+        {
+          "runner": "pytest",
+          "traces": [
+            {
+              "test_id": "T1",
+              "spots_hit": [
+                "S1"
+              ],
+              "env_read": [],
+              "outcome": "PASS",
+              "mock_cut": true
+            }
+          ]
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "sealed_ok": true,
+        "error_kind": null,
+        "has_gate_block": true,
+        "lock": {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "MOCK_CUT"
+            }
+          }
+        },
+        "summary": {
+          "prod_spots": 1,
+          "lit_spots": 1,
+          "dark_spots": 0,
+          "tests": 1,
+          "sealed": 0,
+          "unlinked": 0,
+          "failed": 0,
+          "mock_cut": 1
+        }
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-06",
+      "function": "seal_lock",
+      "args": [
+        "",
+        {
+          "spot_table": {}
+        },
+        {},
+        {
+          "required_keys": []
+        },
+        {}
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-07",
+      "function": "seal_lock",
+      "args": [
+        "repo",
+        {},
+        {},
+        {
+          "required_keys": []
+        },
+        {}
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-08",
+      "function": "check_against_lock",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1"
+          }
+        },
+        null
+      ],
+      "kwargs": {},
+      "expected": {
+        "status": "NO_LOCK",
+        "sealed": 0,
+        "broken": [],
+        "unlinked": [],
+        "dark_modified": [],
+        "added_spots": [],
+        "removed_spots": [],
+        "broken_chains": {}
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-09",
+      "function": "check_against_lock",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1",
+            "S2": "h2"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "status": "CLEAN",
+        "sealed": 1,
+        "broken": [],
+        "unlinked": [],
+        "dark_modified": [],
+        "added_spots": [],
+        "removed_spots": [],
+        "broken_chains": {}
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-10",
+      "function": "check_against_lock",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1x",
+            "S2": "h2"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              false
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                1
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "status": "DARK_MODIFIED",
+        "sealed": 1,
+        "broken": [],
+        "unlinked": [],
+        "dark_modified": [
+          "S1"
+        ],
+        "added_spots": [],
+        "removed_spots": [],
+        "broken_chains": {}
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-11",
+      "function": "check_against_lock",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h2"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "status": "BROKEN_LINE",
+        "sealed": 0,
+        "broken": [
+          "T1"
+        ],
+        "unlinked": [],
+        "dark_modified": [],
+        "added_spots": [],
+        "removed_spots": [],
+        "broken_chains": {
+          "T1": {
+            "reason": "SPOT_CHANGED",
+            "lock_ref": "#/chains/T1",
+            "spots": [
+              {
+                "idx": 0,
+                "spot_id": "S1",
+                "lock_ref": "#/spots/0"
+              }
+            ]
+          }
+        }
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-12",
+      "function": "check_against_lock",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1x",
+            "S2": "h2x"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              false
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "status": "BROKEN_LINE",
+        "sealed": 0,
+        "broken": [
+          "T1"
+        ],
+        "unlinked": [],
+        "dark_modified": [
+          "S2"
+        ],
+        "added_spots": [],
+        "removed_spots": [],
+        "broken_chains": {
+          "T1": {
+            "reason": "SPOT_CHANGED",
+            "lock_ref": "#/chains/T1",
+            "spots": [
+              {
+                "idx": 0,
+                "spot_id": "S1",
+                "lock_ref": "#/spots/0"
+              }
+            ]
+          }
+        }
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-13",
+      "function": "check_against_lock",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "FAILED_AT_LOCK"
+            }
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "status": "BROKEN_LINE",
+        "sealed": 0,
+        "broken": [
+          "T1"
+        ],
+        "unlinked": [],
+        "dark_modified": [],
+        "added_spots": [],
+        "removed_spots": [],
+        "broken_chains": {
+          "T1": {
+            "reason": "FAILED_AT_LOCK",
+            "lock_ref": "#/chains/T1",
+            "spots": []
+          }
+        }
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-14",
+      "function": "check_against_lock",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "MOCK_CUT"
+            }
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "status": "BROKEN_LINE",
+        "sealed": 0,
+        "broken": [
+          "T1"
+        ],
+        "unlinked": [],
+        "dark_modified": [],
+        "added_spots": [],
+        "removed_spots": [],
+        "broken_chains": {
+          "T1": {
+            "reason": "MOCK_CUT",
+            "lock_ref": "#/chains/T1",
+            "spots": []
+          }
+        }
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-15",
+      "function": "check_against_lock",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [],
+              "env_read": [],
+              "status": "UNLINKED"
+            }
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "status": "CLEAN",
+        "sealed": 0,
+        "broken": [],
+        "unlinked": [
+          "T1"
+        ],
+        "dark_modified": [],
+        "added_spots": [],
+        "removed_spots": [],
+        "broken_chains": {}
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-16",
+      "function": "reseal_after_rerun",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1",
+            "S2": "h2"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            },
+            "T2": {
+              "spot_idxs": [
+                1
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        },
+        {
+          "required_keys": []
+        },
+        {
+          "runner": "pytest",
+          "traces": [
+            {
+              "test_id": "T1",
+              "spots_hit": [
+                "S1"
+              ],
+              "env_read": [],
+              "outcome": "PASS",
+              "mock_cut": false
+            },
+            {
+              "test_id": "T2",
+              "spots_hit": [
+                "S2"
+              ],
+              "env_read": [],
+              "outcome": "PASS",
+              "mock_cut": false
+            }
+          ]
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "resealed": true,
+        "status": "CLEAN",
+        "lock": {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            },
+            "T2": {
+              "spot_idxs": [
+                1
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        }
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-17",
+      "function": "reseal_after_rerun",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1",
+            "S2": "h2"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            },
+            "T2": {
+              "spot_idxs": [
+                1
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        },
+        {
+          "required_keys": []
+        },
+        {
+          "runner": "pytest",
+          "traces": [
+            {
+              "test_id": "T1",
+              "spots_hit": [
+                "S1"
+              ],
+              "env_read": [],
+              "outcome": "FAIL",
+              "mock_cut": false
+            }
+          ]
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "resealed": false,
+        "status": "BROKEN_LINE",
+        "lock": null
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-18",
+      "function": "reseal_after_rerun",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1",
+            "S2": "h2"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            },
+            "T2": {
+              "spot_idxs": [
+                1
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        },
+        {
+          "required_keys": []
+        },
+        {
+          "runner": "pytest",
+          "traces": [
+            {
+              "test_id": "T1",
+              "spots_hit": [
+                "S1"
+              ],
+              "env_read": [],
+              "outcome": "PASS",
+              "mock_cut": true
+            }
+          ]
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "resealed": false,
+        "status": "BROKEN_LINE",
+        "lock": null
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-19",
+      "function": "reseal_after_rerun",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1",
+            "S2": "h2"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            },
+            "T2": {
+              "spot_idxs": [
+                1
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        },
+        {
+          "required_keys": []
+        },
+        {
+          "timed_out": true
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "resealed": false,
+        "status": "TIMEOUT",
+        "lock": null
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-20",
+      "function": "reseal_after_rerun",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1",
+            "S2": "h2"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            },
+            "T2": {
+              "spot_idxs": [
+                1
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        },
+        {
+          "required_keys": []
+        },
+        {
+          "missing_runner": "pytest"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "resealed": false,
+        "status": "MISSING_RUNNER",
+        "lock": null
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-21",
+      "function": "reseal_after_rerun",
+      "args": [
+        {
+          "spot_table": {
+            "S0": "h0",
+            "S1": "h1",
+            "S2": "h2"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            },
+            "T2": {
+              "spot_idxs": [
+                1
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        },
+        {
+          "required_keys": []
+        },
+        {
+          "runner": "pytest",
+          "traces": [
+            {
+              "test_id": "T1",
+              "spots_hit": [
+                "S1"
+              ],
+              "env_read": [],
+              "outcome": "PASS",
+              "mock_cut": false
+            }
+          ]
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "resealed": true,
+        "status": "CLEAN",
+        "lock": {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S0",
+              "h0",
+              false
+            ],
+            [
+              "S1",
+              "h1",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                1
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            },
+            "T2": {
+              "spot_idxs": [
+                2
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        }
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-22",
+      "function": "reseal_after_rerun",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            },
+            "T2": {
+              "spot_idxs": [
+                1
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        },
+        {
+          "required_keys": []
+        },
+        {
+          "runner": "pytest",
+          "traces": [
+            {
+              "test_id": "T1",
+              "spots_hit": [
+                "S1"
+              ],
+              "env_read": [],
+              "outcome": "PASS",
+              "mock_cut": false
+            }
+          ]
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "resealed": false,
+        "status": "BROKEN_LINE",
+        "lock": null
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-23",
+      "function": "seal_lock",
+      "args": [
+        "repo",
+        {
+          "spot_table": {
+            "S1": "h1"
+          }
+        },
+        {},
+        {
+          "required_keys": []
+        },
+        {
+          "runner": "pytest",
+          "timed_out": false,
+          "missing_runner": null,
+          "load_errors": [
+            "probe_error: boom"
+          ],
+          "traces": []
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "sealed_ok": false,
+        "error_kind": "PROBE_ERROR",
+        "has_gate_block": false,
+        "lock": null,
+        "summary": {}
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-24",
+      "function": "reseal_after_rerun",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        },
+        {
+          "required_keys": []
+        },
+        {
+          "runner": "pytest",
+          "timed_out": false,
+          "missing_runner": null,
+          "load_errors": [
+            "probe_output_missing_or_invalid"
+          ],
+          "traces": []
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "resealed": false,
+        "status": "PROBE_ERROR",
+        "lock": null
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-25",
+      "function": "reseal_after_rerun",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1_new"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1_old",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        },
+        {
+          "required_keys": []
+        },
+        {
+          "runner": "pytest",
+          "timed_out": false,
+          "missing_runner": null,
+          "load_errors": [],
+          "traces": []
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "resealed": false,
+        "status": "BROKEN_LINE",
+        "lock": null
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-26",
+      "function": "reseal_after_rerun",
+      "args": [
+        {
+          "spot_table": {
+            "S1": "h1_new",
+            "S2": "h2"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1_old",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            },
+            "T2": {
+              "spot_idxs": [
+                1
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        },
+        {
+          "required_keys": []
+        },
+        {
+          "runner": "pytest",
+          "timed_out": false,
+          "missing_runner": null,
+          "load_errors": [],
+          "traces": [
+            {
+              "test_id": "T1",
+              "spots_hit": [
+                "S1"
+              ],
+              "env_read": [],
+              "outcome": "PASS",
+              "mock_cut": false
+            }
+          ]
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "resealed": true,
+        "status": "CLEAN",
+        "lock": {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "S1",
+              "h1_new",
+              true
+            ],
+            [
+              "S2",
+              "h2",
+              true
+            ]
+          ],
+          "chains": {
+            "T1": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            },
+            "T2": {
+              "spot_idxs": [
+                1
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        }
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-27",
+      "function": "check_against_lock",
+      "args": [
+        {
+          "spot_table": {
+            "src/a.py::f#entry": "h_new"
+          }
+        },
+        {
+          "schema_version": "1.0.0",
+          "repo": "repo",
+          "runner": "pytest",
+          "spots": [
+            [
+              "src/a.py::f#entry",
+              "h_old",
+              true
+            ]
+          ],
+          "chains": {
+            "tests/sub~1/test_a.py::test_x": {
+              "spot_idxs": [
+                0
+              ],
+              "env_read": [],
+              "status": "SEALED"
+            }
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "status": "BROKEN_LINE",
+        "sealed": 0,
+        "broken": [
+          "tests/sub~1/test_a.py::test_x"
+        ],
+        "broken_chains": {
+          "tests/sub~1/test_a.py::test_x": {
+            "reason": "SPOT_CHANGED",
+            "lock_ref": "#/chains/tests~1sub~01~1test_a.py::test_x",
+            "spots": [
+              {
+                "idx": 0,
+                "spot_id": "src/a.py::f#entry",
+                "lock_ref": "#/spots/0"
+              }
+            ]
+          }
+        },
+        "unlinked": [],
+        "dark_modified": [],
+        "added_spots": [],
+        "removed_spots": []
+      },
+      "raises": null
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "name": "_extract_nonempty_key",
+    "kind": "private",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 5
+  },
+  {
+    "name": "validate_signal",
+    "kind": "public",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 15
+  },
+  {
+    "name": "_validate_link_graph",
+    "kind": "private",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 7
+  },
+  {
+    "name": "_collect_signals",
+    "kind": "private",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 13
+  },
+  {
+    "name": "reconcile_env_signals",
+    "kind": "public",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 14
+  },
+  {
+    "name": "_validate_str_list",
+    "kind": "private",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 7
+  },
+  {
+    "name": "filter_runtime_env_keys",
+    "kind": "public",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 7
+  }
+]

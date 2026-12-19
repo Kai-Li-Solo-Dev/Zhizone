@@ -1,0 +1,24 @@
+{
+  "case": "python_4_behavior_case",
+  "method": "executable",
+  "command": "python3 -m unittest tests/test_zhizone_e2e.py -v",
+  "description": "Executable E2E acceptance suite verifying lock/check/dark_modified/broken_line/check --run re-seal, real MOCK_CUT, adversarial no-fake-green checks, UNLINKED subprocess rerun, env zero-secret contract, exit codes 0/1/2/3, and 3-zone architecture purity.",
+  "expected": {
+    "source": "zhizone",
+    "schema_version": "1.0.0",
+    "e2e_tests_passed": 5,
+    "core_blind_tests_passed": 172,
+    "supply_blind_tests_passed": 50,
+    "total_blind_tests_passed": 222,
+    "zhiyimap_real_repo_sealed": 369
+  },
+  "delivered": {
+    "source": "zhizone",
+    "schema_version": "1.0.0",
+    "e2e_tests_passed": 5,
+    "core_blind_tests_passed": 172,
+    "supply_blind_tests_passed": 50,
+    "total_blind_tests_passed": 222,
+    "zhiyimap_real_repo_sealed": 369
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "unit": "py_probe",
+  "shipped_path": "zhizone/supply/python/py_probe.py",
+  "shipped_sha256": "3c56b8a342070da14884f4c498730191d1b1df161406baad68ab11aea9b93dc1",
+  "spec_sha256": "2ecf2656d33619a5bcb17f460622f74951c1f8aea01a74b15d6b0a012929a6ec",
+  "design_sha256": "3c2bcd9539df11b1298ca5c3a46809a92dde9f70945cd9bc1ab16f986431af21",
+  "cases_sha256": "5a037d91cefcbcf2a125406a53605beff9e3f98623523393d5f2402374e5bf5a",
+  "tests_passed": 15,
+  "tests_total": 15,
+  "max_cc": 6,
+  "max_nesting": 2,
+  "max_non_empty_lines": 19
+}

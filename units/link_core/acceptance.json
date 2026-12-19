@@ -1,0 +1,12 @@
+{
+  "unit": "link_core",
+  "cases": [
+    {
+      "id": "ACC-LINK_CORE-01",
+      "spec_id": "SPEC-LINK-02",
+      "kind": "executable",
+      "command": "python3 -m unittest tests/test_zhizone_e2e.py -v",
+      "description": "Executable E2E acceptance proof for link_core in zhizone v0.1.0."
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "unit": "py_env",
+  "cases": [
+    {
+      "id": "CASE-01",
+      "function": "extract_python_env_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "import os\nx = os.getenv('API_KEY')\n"
+          }
+        ],
+        [
+          {
+            "rel_path": ".env.example",
+            "ext": ".example",
+            "text": "API_KEY=secret123\n# comment\nexport DB_URL=postgres://x\n"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": [
+        {
+          "kind": "provided",
+          "key": "API_KEY",
+          "source": ".env.example"
+        },
+        {
+          "kind": "provided",
+          "key": "DB_URL",
+          "source": ".env.example"
+        },
+        {
+          "kind": "required",
+          "key": "API_KEY",
+          "source": "src/a.py"
+        }
+      ],
+      "raises": null
+    },
+    {
+      "id": "CASE-02",
+      "function": "extract_python_env_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "import os\na = os.getenv(\"A\")\nb = os.environ.get(\"B\")\nc = os.environ.pop(\"C\")\nd = os.getenv(name)\ne = os.environ.get(\"\")\n"
+          }
+        ],
+        []
+      ],
+      "kwargs": {},
+      "expected": [
+        {
+          "kind": "dynamic",
+          "source": "src/a.py"
+        },
+        {
+          "kind": "required",
+          "key": "A",
+          "source": "src/a.py"
+        },
+        {
+          "kind": "required",
+          "key": "B",
+          "source": "src/a.py"
+        },
+        {
+          "kind": "required",
+          "key": "C",
+          "source": "src/a.py"
+        }
+      ],
+      "raises": null
+    },
+    {
+      "id": "CASE-03",
+      "function": "extract_python_env_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "import os\nx = os.environ[\"LOAD_KEY\"]\nos.environ[\"STORE_KEY\"] = \"1\"\ndel os.environ[\"DEL_KEY\"]\ny = os.environ[var]\nz = os.environ[\"\"]\n"
+          }
+        ],
+        []
+      ],
+      "kwargs": {},
+      "expected": [
+        {
+          "kind": "dynamic",
+          "source": "src/a.py"
+        },
+        {
+          "kind": "required",
+          "key": "LOAD_KEY",
+          "source": "src/a.py"
+        }
+      ],
+      "raises": null
+    },
+    {
+      "id": "CASE-04",
+      "function": "extract_python_env_from_sources",
+      "args": [
+        [],
+        [
+          {
+            "rel_path": ".env",
+            "ext": "",
+            "text": "# comment\n\nexport API_KEY=secret\nDB_URL=postgres://x?y=1\nINVALID-KEY=foo\n123BAD=bar\nGOOD_KEY=value\n"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": [
+        {
+          "kind": "provided",
+          "key": "API_KEY",
+          "source": ".env"
+        },
+        {
+          "kind": "provided",
+          "key": "DB_URL",
+          "source": ".env"
+        },
+        {
+          "kind": "provided",
+          "key": "GOOD_KEY",
+          "source": ".env"
+        }
+      ],
+      "raises": null
+    },
+    {
+      "id": "CASE-05",
+      "function": "extract_python_env_from_sources",
+      "args": [
+        [],
+        [
+          {
+            "rel_path": ".env.local",
+            "ext": ".local",
+            "text": "LOCAL=1\n"
+          },
+          {
+            "rel_path": ".env.production",
+            "ext": ".production",
+            "text": "PROD=2\n"
+          },
+          {
+            "rel_path": "config.env",
+            "ext": ".env",
+            "text": "CONFIG=3\n"
+          },
+          {
+            "rel_path": "README.md",
+            "ext": ".md",
+            "text": "README=4\n"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": [
+        {
+          "kind": "provided",
+          "key": "LOCAL",
+          "source": ".env.local"
+        },
+        {
+          "kind": "provided",
+          "key": "PROD",
+          "source": ".env.production"
+        }
+      ],
+      "raises": null
+    },
+    {
+      "id": "CASE-06",
+      "function": "extract_python_env_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "import os\nx = os.getenv(\"API_KEY\")\ny = os.getenv(\"API_KEY\")\n"
+          },
+          {
+            "rel_path": "src/b.py",
+            "ext": ".py",
+            "text": "import os\nz = os.getenv(\"Z_KEY\")\n"
+          }
+        ],
+        [
+          {
+            "rel_path": ".env",
+            "ext": "",
+            "text": "API_KEY=1\n"
+          },
+          {
+            "rel_path": ".env.example",
+            "ext": ".example",
+            "text": "API_KEY=2\nB_KEY=3\n"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": [
+        {
+          "kind": "provided",
+          "key": "API_KEY",
+          "source": ".env"
+        },
+        {
+          "kind": "provided",
+          "key": "API_KEY",
+          "source": ".env.example"
+        },
+        {
+          "kind": "provided",
+          "key": "B_KEY",
+          "source": ".env.example"
+        },
+        {
+          "kind": "required",
+          "key": "API_KEY",
+          "source": "src/a.py"
+        },
+        {
+          "kind": "required",
+          "key": "Z_KEY",
+          "source": "src/b.py"
+        }
+      ],
+      "raises": null
+    },
+    {
+      "id": "CASE-07",
+      "function": "extract_python_env_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "import os\na = os.getenv(var)\nb = os.environ.get(\"\")\n"
+          },
+          {
+            "rel_path": "src/b.py",
+            "ext": ".py",
+            "text": "import os\nc = os.environ[var]\n"
+          }
+        ],
+        []
+      ],
+      "kwargs": {},
+      "expected": [
+        {
+          "kind": "dynamic",
+          "source": "src/a.py"
+        },
+        {
+          "kind": "dynamic",
+          "source": "src/b.py"
+        }
+      ],
+      "raises": null
+    },
+    {
+      "id": "CASE-08",
+      "function": "extract_python_env_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "import os\na = os.environ[\"  KEY  \"]\nb = os.environ[\"   \"]\nc = os.environ[1]\n"
+          }
+        ],
+        []
+      ],
+      "kwargs": {},
+      "expected": [
+        {
+          "kind": "dynamic",
+          "source": "src/a.py"
+        },
+        {
+          "kind": "required",
+          "key": "KEY",
+          "source": "src/a.py"
+        }
+      ],
+      "raises": null
+    },
+    {
+      "id": "CASE-09",
+      "function": "extract_python_env_from_sources",
+      "args": [
+        [
+          {
+            "rel_path": "src/a.py",
+            "ext": ".py",
+            "text": "import os\na = os.getenv(\"  API  \")\nb = os.getenv(\"   \")\nc = os.environ.pop(\"  POP  \")\n"
+          }
+        ],
+        []
+      ],
+      "kwargs": {},
+      "expected": [
+        {
+          "kind": "dynamic",
+          "source": "src/a.py"
+        },
+        {
+          "kind": "required",
+          "key": "API",
+          "source": "src/a.py"
+        },
+        {
+          "kind": "required",
+          "key": "POP",
+          "source": "src/a.py"
+        }
+      ],
+      "raises": null
+    },
+    {
+      "id": "CASE-10",
+      "function": "extract_python_env",
+      "args": [
+        [],
+        []
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-11",
+      "function": "extract_python_env",
+      "args": [
+        {},
+        {}
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-12",
+      "function": "extract_python_env",
+      "args": [
+        {},
+        [
+          {
+            "rel_path": ".env",
+            "ext": "",
+            "text": "API_KEY=secret\n"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": [
+        {
+          "kind": "provided",
+          "key": "API_KEY",
+          "source": ".env"
+        }
+      ],
+      "raises": null
+    }
+  ]
+}

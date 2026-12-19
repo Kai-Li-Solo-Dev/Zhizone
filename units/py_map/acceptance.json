@@ -1,0 +1,12 @@
+{
+  "unit": "py_map",
+  "cases": [
+    {
+      "id": "ACC-PYMAP-01",
+      "spec_id": "SPEC-PYMAP-03",
+      "kind": "executable",
+      "command": "python3 -m unittest tests/test_zhizone_e2e.py -v",
+      "description": "Verify py_map parses Python files once, strips docstrings/comments/line numbers from Spot hashes, and skips non-Python files cleanly."
+    }
+  ]
+}

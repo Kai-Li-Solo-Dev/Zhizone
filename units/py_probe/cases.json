@@ -1,0 +1,260 @@
+{
+  "unit": "py_probe",
+  "cases": [
+    {
+      "id": "select_runner_invalid_nose",
+      "function": "select_runner",
+      "args": [
+        "nose",
+        true,
+        true
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "select_runner_no_tests",
+      "function": "select_runner",
+      "args": [
+        "pytest",
+        false,
+        true
+      ],
+      "kwargs": {},
+      "expected": {
+        "runner": "none",
+        "missing_runner": null
+      },
+      "raises": null
+    },
+    {
+      "id": "select_runner_pytest_available",
+      "function": "select_runner",
+      "args": [
+        "pytest",
+        true,
+        true
+      ],
+      "kwargs": {},
+      "expected": {
+        "runner": "pytest",
+        "missing_runner": null
+      },
+      "raises": null
+    },
+    {
+      "id": "select_runner_pytest_missing",
+      "function": "select_runner",
+      "args": [
+        "pytest",
+        true,
+        false
+      ],
+      "kwargs": {},
+      "expected": {
+        "runner": "pytest",
+        "missing_runner": "pytest"
+      },
+      "raises": null
+    },
+    {
+      "id": "select_runner_unittest",
+      "function": "select_runner",
+      "args": [
+        "unittest",
+        true,
+        false
+      ],
+      "kwargs": {},
+      "expected": {
+        "runner": "unittest",
+        "missing_runner": null
+      },
+      "raises": null
+    },
+    {
+      "id": "select_runner_auto_with_pytest",
+      "function": "select_runner",
+      "args": [
+        "auto",
+        true,
+        true
+      ],
+      "kwargs": {},
+      "expected": {
+        "runner": "pytest",
+        "missing_runner": null
+      },
+      "raises": null
+    },
+    {
+      "id": "select_runner_auto_without_pytest",
+      "function": "select_runner",
+      "args": [
+        "auto",
+        true,
+        false
+      ],
+      "kwargs": {},
+      "expected": {
+        "runner": "unittest",
+        "missing_runner": null
+      },
+      "raises": null
+    },
+    {
+      "id": "parse_probe_stdout_valid_payload",
+      "function": "parse_probe_stdout",
+      "args": [
+        "noise line\nZHIZONE_PROBE_JSON:{\"traces\":[{\"test_id\":\"t1\",\"outcome\":\"PASS\",\"spots_hit\":[\"b\",\"a\",\"a\"],\"env_read\":[\"Z\",\"A\"],\"mock_cut\":true},{\"test_id\":\"t2\",\"outcome\":\"FAIL\",\"spots_hit\":[],\"env_read\":[],\"mock_cut\":false}]}\n",
+        "pytest"
+      ],
+      "kwargs": {},
+      "expected": {
+        "runner": "pytest",
+        "missing_runner": null,
+        "timed_out": false,
+        "load_errors": [],
+        "traces": [
+          {
+            "test_id": "t1",
+            "outcome": "PASS",
+            "spots_hit": [
+              "a",
+              "b"
+            ],
+            "env_read": [
+              "A",
+              "Z"
+            ],
+            "mock_cut": true
+          },
+          {
+            "test_id": "t2",
+            "outcome": "FAIL",
+            "spots_hit": [],
+            "env_read": [],
+            "mock_cut": false
+          }
+        ]
+      },
+      "raises": null
+    },
+    {
+      "id": "parse_probe_stdout_missing_marker",
+      "function": "parse_probe_stdout",
+      "args": [
+        "just some output\nno marker here\n",
+        "pytest"
+      ],
+      "kwargs": {},
+      "expected": {
+        "runner": "pytest",
+        "missing_runner": null,
+        "timed_out": false,
+        "load_errors": [
+          "probe_output_missing_or_invalid"
+        ],
+        "traces": []
+      },
+      "raises": null
+    },
+    {
+      "id": "parse_probe_stdout_invalid_json",
+      "function": "parse_probe_stdout",
+      "args": [
+        "ZHIZONE_PROBE_JSON:{not valid json\n",
+        "unittest"
+      ],
+      "kwargs": {},
+      "expected": {
+        "runner": "unittest",
+        "missing_runner": null,
+        "timed_out": false,
+        "load_errors": [
+          "probe_output_missing_or_invalid"
+        ],
+        "traces": []
+      },
+      "raises": null
+    },
+    {
+      "id": "parse_probe_stdout_non_list_traces",
+      "function": "parse_probe_stdout",
+      "args": [
+        "ZHIZONE_PROBE_JSON:{\"traces\":\"not-a-list\"}\n",
+        "pytest"
+      ],
+      "kwargs": {},
+      "expected": {
+        "runner": "pytest",
+        "missing_runner": null,
+        "timed_out": false,
+        "load_errors": [
+          "probe_output_missing_or_invalid"
+        ],
+        "traces": []
+      },
+      "raises": null
+    },
+    {
+      "id": "run_python_probe_empty_repo_root",
+      "function": "run_python_probe",
+      "args": [],
+      "kwargs": {
+        "repo_root": "",
+        "code_files": [],
+        "line_index": {},
+        "python_exe": "python3",
+        "run_subprocess": null
+      },
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "run_python_probe_non_callable_subprocess",
+      "function": "run_python_probe",
+      "args": [],
+      "kwargs": {
+        "repo_root": "/tmp/repo",
+        "code_files": [],
+        "line_index": {},
+        "python_exe": "python3",
+        "run_subprocess": null
+      },
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "run_python_probe_timeout_zero",
+      "function": "run_python_probe",
+      "args": [],
+      "kwargs": {
+        "repo_root": "/tmp/repo",
+        "code_files": [],
+        "line_index": {},
+        "python_exe": "python3",
+        "run_subprocess": null,
+        "timeout_s": 0
+      },
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "run_python_probe_timeout_bool_true",
+      "function": "run_python_probe",
+      "args": [],
+      "kwargs": {
+        "repo_root": "/tmp/repo",
+        "code_files": [],
+        "line_index": {},
+        "python_exe": "python3",
+        "run_subprocess": null,
+        "timeout_s": true
+      },
+      "expected": null,
+      "raises": "ValueError"
+    }
+  ]
+}

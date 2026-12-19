@@ -1,0 +1,107 @@
+[
+  {
+    "name": "_require",
+    "kind": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 3
+  },
+  {
+    "name": "_validate_run_args",
+    "kind": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 7
+  },
+  {
+    "name": "select_runner",
+    "kind": "public",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "_has_python_tests",
+    "kind": "helper",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 12
+  },
+  {
+    "name": "_check_pytest",
+    "kind": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 5
+  },
+  {
+    "name": "_build_probe_cfg",
+    "kind": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 7
+  },
+  {
+    "name": "_empty_probe_result",
+    "kind": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 2
+  },
+  {
+    "name": "_timeout_result",
+    "kind": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 2
+  },
+  {
+    "name": "_normalize_str_list",
+    "kind": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_coerce_str_list",
+    "kind": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_normalize_trace",
+    "kind": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "_parse_marker_line",
+    "kind": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 8
+  },
+  {
+    "name": "_extract_probe_payload",
+    "kind": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 6
+  },
+  {
+    "name": "parse_probe_stdout",
+    "kind": "public",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 16
+  },
+  {
+    "name": "run_python_probe",
+    "kind": "public",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 18
+  }
+]

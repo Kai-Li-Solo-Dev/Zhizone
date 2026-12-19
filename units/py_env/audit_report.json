@@ -1,0 +1,23 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [
+    {
+      "item": "Handling of `os.environ` assignments (e.g., `os.environ['KEY'] = 'val'`)",
+      "reason": "The design specifies `_is_environ_subscript` checks for `ast.Subscript` nodes where `ctx` is `ast.Load`. Assignments are `ast.Assign` nodes containing `ast.Subscript` targets, which are currently ignored by the `_node_signal` logic."
+    }
+  ],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/py_env/spec.md",
+      "quote": "Detect `ast.Subscript` with `isinstance(node.ctx, ast.Load)` whose `value` is `os.environ`:"
+    },
+    {
+      "source": "units/py_env/design.md",
+      "quote": "If `_is_environ_subscript(node)`: return `_extract_subscript_signal(node, rel_path)`."
+    }
+  ]
+}

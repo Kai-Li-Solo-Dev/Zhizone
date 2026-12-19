@@ -1,0 +1,26 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/py_link/spec.md",
+      "quote": "For each `ast.ImportFrom` emit `{\"from\": rel_path, \"to\": node.module or \".\", \"kind\": \"direct\"}`."
+    },
+    {
+      "source": "units/py_link/design.md",
+      "quote": "Return `[{\"from\": rel_path, \"to\": node.module or \".\", \"kind\": \"direct\"}]`."
+    },
+    {
+      "source": "units/py_link/spec.md",
+      "quote": "`src_id = f\"{rel_path}::{qual}\"` inside functions/methods, or `f\"{rel_path}::<module>\"` at module level"
+    },
+    {
+      "source": "units/py_link/design.md",
+      "quote": "src_id = f\"{rel_path}::{qual}\" if qual else f\"{rel_path}::<module>\""
+    }
+  ]
+}

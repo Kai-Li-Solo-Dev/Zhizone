@@ -1,0 +1,13 @@
+{
+  "unit": "py_env",
+  "shipped_path": "zhizone/supply/python/py_env.py",
+  "shipped_sha256": "37cc810ba64ed512ea8ded4f6b0d709e19eaac598772fff44f8cdcaf567f73ee",
+  "spec_sha256": "369c31c49be3e734454a1f68353e84422151844179a461cd95710a599b619b12",
+  "design_sha256": "75b28b0f4d15b87b40c5e6bee7de279df18b4105aeb9ec49c612f1d035d3f839",
+  "cases_sha256": "cacd4d67af5ab1ad6e13950a36fc73f06fa8070e62fe660f95140d870a7535ca",
+  "tests_passed": 12,
+  "tests_total": 12,
+  "max_cc": 6,
+  "max_nesting": 3,
+  "max_non_empty_lines": 12
+}

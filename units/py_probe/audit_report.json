@@ -1,0 +1,53 @@
+{
+  "role": "co_auditor",
+  "verdict": "FLAG",
+  "rule_findings": [
+    {
+      "summary": "Missing test coverage for negative integer `timeout_s` in `run_python_probe` validation.",
+      "blocking": false,
+      "citations": [
+        {
+          "source": "units/py_probe/spec.md",
+          "quote": "`timeout_s` (positive int) — else raise `ValueError`."
+        }
+      ]
+    }
+  ],
+  "ai_findings": [
+    {
+      "summary": "Design contradiction: `_has_python_tests` skips non-dict items, but `run_python_probe` spec does not explicitly define behavior for malformed `code_files` list elements.",
+      "blocking": false,
+      "citations": [
+        {
+          "source": "units/py_probe/design.md",
+          "quote": "Skip non-dict items."
+        }
+      ]
+    }
+  ],
+  "unchecked": [
+    {
+      "item": "Validation of `code_files` as a list in `cases.json`",
+      "reason": "Only `repo_root`, `run_subprocess`, and `timeout_s` are checked for type/validity in `run_python_probe` test cases."
+    },
+    {
+      "item": "Validation of `line_index` as a dict in `cases.json`",
+      "reason": "No test case verifies that `run_python_probe` raises `ValueError` when `line_index` is not a dictionary."
+    },
+    {
+      "item": "Branch coverage for `has_tests` is False",
+      "reason": "No test case in `cases.json` verifies the return value of `run_python_probe` when `_has_python_tests` returns `False`."
+    }
+  ],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/py_probe/spec.md",
+      "quote": "`timeout_s` (positive int) — else raise `ValueError`."
+    },
+    {
+      "source": "units/py_probe/design.md",
+      "quote": "Skip non-dict items."
+    }
+  ]
+}

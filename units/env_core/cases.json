@@ -1,0 +1,491 @@
+{
+  "unit": "env_core",
+  "cases": [
+    {
+      "id": "CASE-01",
+      "function": "validate_signal",
+      "args": [
+        {
+          "kind": "required",
+          "key": "  DATABASE_URL  ",
+          "source": "src\\app.py"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "kind": "required",
+        "key": "DATABASE_URL",
+        "source": "src/app.py"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-02",
+      "function": "validate_signal",
+      "args": [
+        {
+          "kind": "provided",
+          "key": "API_KEY",
+          "source": ".env.example"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "kind": "provided",
+        "key": "API_KEY",
+        "source": ".env.example"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-03",
+      "function": "validate_signal",
+      "args": [
+        {
+          "kind": "dynamic",
+          "source": "./src/config.py"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "kind": "dynamic",
+        "source": "src/config.py"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-04",
+      "function": "validate_signal",
+      "args": [
+        {
+          "kind": "provided",
+          "key": "TOKEN",
+          "source": ".env",
+          "value": ""
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-05",
+      "function": "validate_signal",
+      "args": [
+        {
+          "kind": "required",
+          "key": "TOKEN",
+          "source": "src/a.py",
+          "secret": "s3cr3t"
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-06",
+      "function": "validate_signal",
+      "args": [
+        {
+          "kind": "dynamic",
+          "source": "src/a.py",
+          "value": null
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-07",
+      "function": "validate_signal",
+      "args": [
+        ["required", "DATABASE_URL", "src/a.py"]
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-08",
+      "function": "validate_signal",
+      "args": [
+        {
+          "kind": "optional",
+          "key": "DEBUG",
+          "source": "src/a.py"
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-09",
+      "function": "validate_signal",
+      "args": [
+        {
+          "kind": "required",
+          "key": "   ",
+          "source": "src/a.py"
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-10",
+      "function": "validate_signal",
+      "args": [
+        {
+          "kind": "provided",
+          "key": 123,
+          "source": ".env.example"
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-11",
+      "function": "validate_signal",
+      "args": [
+        {
+          "kind": "required",
+          "key": "DB_HOST",
+          "source": "../outside.py"
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-12",
+      "function": "reconcile_env_signals",
+      "args": [
+        {
+          "edges": [],
+          "opaque_edges": []
+        },
+        []
+      ],
+      "kwargs": {},
+      "expected": {
+        "required_keys": [],
+        "provided_keys": [],
+        "missing_keys": [],
+        "unused_keys": [],
+        "dynamic_env_count": 0
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-13",
+      "function": "reconcile_env_signals",
+      "args": [
+        {
+          "edges": [["src/a.py", "src/b.py"]],
+          "opaque_edges": []
+        },
+        [
+          {
+            "kind": "required",
+            "key": "Z_KEY",
+            "source": "src/a.py"
+          },
+          {
+            "kind": "required",
+            "key": "A_KEY",
+            "source": "src/b.py"
+          },
+          {
+            "kind": "required",
+            "key": "A_KEY",
+            "source": "src/a.py"
+          },
+          {
+            "kind": "dynamic",
+            "source": "src/a.py"
+          },
+          {
+            "kind": "dynamic",
+            "source": "src/b.py"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "required_keys": ["A_KEY", "Z_KEY"],
+        "provided_keys": [],
+        "missing_keys": [],
+        "unused_keys": [],
+        "dynamic_env_count": 2
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-14",
+      "function": "reconcile_env_signals",
+      "args": [
+        {
+          "edges": [],
+          "opaque_edges": ["src/dyn.py"]
+        },
+        [
+          {
+            "kind": "required",
+            "key": "DB_URL",
+            "source": "src/db.py"
+          },
+          {
+            "kind": "required",
+            "key": "API_KEY",
+            "source": "src/api.py"
+          },
+          {
+            "kind": "required",
+            "key": "CACHE_URL",
+            "source": "src/cache.py"
+          },
+          {
+            "kind": "provided",
+            "key": "API_KEY",
+            "source": ".env.example"
+          },
+          {
+            "kind": "provided",
+            "key": "LEGACY_FLAG",
+            "source": ".env.example"
+          },
+          {
+            "kind": "provided",
+            "key": "UNUSED_A",
+            "source": "docker-compose.yml"
+          },
+          {
+            "kind": "provided",
+            "key": "API_KEY",
+            "source": "docker-compose.yml"
+          },
+          {
+            "kind": "dynamic",
+            "source": "src/dyn.py"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "required_keys": ["API_KEY", "CACHE_URL", "DB_URL"],
+        "provided_keys": ["API_KEY", "LEGACY_FLAG", "UNUSED_A"],
+        "missing_keys": ["CACHE_URL", "DB_URL"],
+        "unused_keys": ["LEGACY_FLAG", "UNUSED_A"],
+        "dynamic_env_count": 1
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-15",
+      "function": "reconcile_env_signals",
+      "args": [
+        {
+          "edges": [],
+          "opaque_edges": []
+        },
+        [
+          {
+            "kind": "required",
+            "key": "PORT",
+            "source": "src/server.py"
+          },
+          {
+            "kind": "provided",
+            "key": "PORT",
+            "source": ".env.example"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "required_keys": ["PORT"],
+        "provided_keys": ["PORT"],
+        "missing_keys": [],
+        "unused_keys": [],
+        "dynamic_env_count": 0
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-16",
+      "function": "reconcile_env_signals",
+      "args": [
+        {
+          "edges": [],
+          "opaque_edges": []
+        },
+        [
+          {
+            "kind": "provided",
+            "key": "EXTRA_B",
+            "source": ".env.example"
+          },
+          {
+            "kind": "provided",
+            "key": "EXTRA_A",
+            "source": ".env.example"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "required_keys": [],
+        "provided_keys": ["EXTRA_A", "EXTRA_B"],
+        "missing_keys": [],
+        "unused_keys": ["EXTRA_A", "EXTRA_B"],
+        "dynamic_env_count": 0
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-17",
+      "function": "reconcile_env_signals",
+      "args": [
+        {
+          "edges": [],
+          "opaque_edges": []
+        },
+        [
+          {
+            "kind": "provided",
+            "key": "API_KEY",
+            "source": ".env",
+            "secret": "leaked"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-18",
+      "function": "reconcile_env_signals",
+      "args": [
+        null,
+        []
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-19",
+      "function": "reconcile_env_signals",
+      "args": [
+        {
+          "edges": [],
+          "opaque_edges": "not-a-list"
+        },
+        []
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-20",
+      "function": "reconcile_env_signals",
+      "args": [
+        {
+          "edges": [],
+          "opaque_edges": []
+        },
+        {}
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-21",
+      "function": "filter_runtime_env_keys",
+      "args": [
+        ["PATH", "HOME", " Z_KEY ", "A_KEY", "A_KEY", "SHELL", "USER"],
+        {
+          "required_keys": ["A_KEY", "Z_KEY", "MISSING_KEY"]
+        }
+      ],
+      "kwargs": {},
+      "expected": ["A_KEY", "Z_KEY"],
+      "raises": null
+    },
+    {
+      "id": "CASE-22",
+      "function": "filter_runtime_env_keys",
+      "args": [
+        ["PATH", "HOME", "TERM", "LANG"],
+        {
+          "required_keys": ["DATABASE_URL"]
+        }
+      ],
+      "kwargs": {},
+      "expected": [],
+      "raises": null
+    },
+    {
+      "id": "CASE-23",
+      "function": "filter_runtime_env_keys",
+      "args": [
+        [],
+        {
+          "required_keys": ["DATABASE_URL"]
+        }
+      ],
+      "kwargs": {},
+      "expected": [],
+      "raises": null
+    },
+    {
+      "id": "CASE-24",
+      "function": "filter_runtime_env_keys",
+      "args": [
+        "PATH",
+        {
+          "required_keys": ["DATABASE_URL"]
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-25",
+      "function": "filter_runtime_env_keys",
+      "args": [
+        ["PATH", 42],
+        {
+          "required_keys": ["DATABASE_URL"]
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-26",
+      "function": "filter_runtime_env_keys",
+      "args": [
+        ["DATABASE_URL"],
+        {
+          "required_keys": ["DATABASE_URL", 1]
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    }
+  ]
+}

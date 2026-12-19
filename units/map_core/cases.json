@@ -1,0 +1,566 @@
+{
+  "unit": "map_core",
+  "cases": [
+    {
+      "id": "CASE-01",
+      "function": "zoom0_hash",
+      "args": [""],
+      "kwargs": {},
+      "expected": "e3b0c44298fc",
+      "raises": null
+    },
+    {
+      "id": "CASE-02",
+      "function": "zoom0_hash",
+      "args": ["hello\nworld"],
+      "kwargs": {},
+      "expected": "26c60a61d01d",
+      "raises": null
+    },
+    {
+      "id": "CASE-03",
+      "function": "zoom0_hash",
+      "args": ["hello\r\nworld"],
+      "kwargs": {},
+      "expected": "26c60a61d01d",
+      "raises": null
+    },
+    {
+      "id": "CASE-04",
+      "function": "zoom0_hash",
+      "args": ["hello\rworld"],
+      "kwargs": {},
+      "expected": "26c60a61d01d",
+      "raises": null
+    },
+    {
+      "id": "CASE-05",
+      "function": "zoom0_hash",
+      "args": [123],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-06",
+      "function": "zoom0_hash",
+      "args": [null],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-07",
+      "function": "validate_raw_node",
+      "args": [
+        {
+          "node_id": "src/core/a.py::foo",
+          "file": "src\\core\\a.py",
+          "is_test": false,
+          "zoom": 2,
+          "spots": {"src/core/a.py::foo#L1": "abcdef123456"}
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "node_id": "src/core/a.py::foo",
+        "file": "src/core/a.py",
+        "is_test": false,
+        "zoom": 2,
+        "spots": {"src/core/a.py::foo#L1": "abcdef123456"}
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-08",
+      "function": "validate_raw_node",
+      "args": [["not-a-dict"]],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-09",
+      "function": "validate_raw_node",
+      "args": [
+        {
+          "node_id": "   ",
+          "file": "src/a.py",
+          "is_test": false,
+          "zoom": 1,
+          "spots": {"s1": "h1"}
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-10",
+      "function": "validate_raw_node",
+      "args": [
+        {
+          "node_id": "n1",
+          "file": "../secret.py",
+          "is_test": false,
+          "zoom": 1,
+          "spots": {"s1": "h1"}
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-11",
+      "function": "validate_raw_node",
+      "args": [
+        {
+          "node_id": "n1",
+          "file": "src/a.py",
+          "is_test": 1,
+          "zoom": 1,
+          "spots": {"s1": "h1"}
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-12",
+      "function": "validate_raw_node",
+      "args": [
+        {
+          "node_id": "n1",
+          "file": "src/a.py",
+          "is_test": false,
+          "zoom": true,
+          "spots": {"s1": "h1"}
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-13",
+      "function": "validate_raw_node",
+      "args": [
+        {
+          "node_id": "n1",
+          "file": "src/a.py",
+          "is_test": false,
+          "zoom": 4,
+          "spots": {"s1": "h1"}
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-14",
+      "function": "validate_raw_node",
+      "args": [
+        {
+          "node_id": "n1",
+          "file": "src/a.py",
+          "is_test": false,
+          "zoom": 0,
+          "spots": {}
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-15",
+      "function": "validate_raw_node",
+      "args": [
+        {
+          "node_id": "n1",
+          "file": "src/a.py",
+          "is_test": false,
+          "zoom": 0,
+          "spots": {"s1": ""}
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-16",
+      "function": "build_zoom0_node",
+      "args": [
+        {
+          "rel_path": "src/lib.rs",
+          "ext": ".rs",
+          "text": "fn main() {}\n"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "node_id": "src/lib.rs::<file>",
+        "file": "src/lib.rs",
+        "is_test": false,
+        "zoom": 0,
+        "spots": {"src/lib.rs::<file>#zoom0": "536e506bb909"}
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-17",
+      "function": "build_zoom0_node",
+      "args": [
+        {
+          "rel_path": "web\\app.ts",
+          "ext": ".TS",
+          "text": "export const x = 1;\r\n"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "node_id": "web/app.ts::<file>",
+        "file": "web/app.ts",
+        "is_test": false,
+        "zoom": 0,
+        "spots": {"web/app.ts::<file>#zoom0": "b40dedde6082"}
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-18",
+      "function": "build_zoom0_node",
+      "args": [
+        {
+          "rel_path": "tests/test_smoke.py",
+          "ext": ".py",
+          "text": "def test_ok():\n    assert True\n"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "node_id": "tests/test_smoke.py::<file>",
+        "file": "tests/test_smoke.py",
+        "is_test": true,
+        "zoom": 0,
+        "spots": {"tests/test_smoke.py::<file>#zoom0": "deb22a8dcf2d"}
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-19",
+      "function": "build_zoom0_node",
+      "args": ["invalid-record"],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-20",
+      "function": "build_repo_map",
+      "args": [
+        [
+          {"rel_path": "src/a.py", "ext": ".py", "text": "def f(): pass\n"},
+          {"rel_path": "src/lib.rs", "ext": ".rs", "text": "fn main() {}\n"},
+          {"rel_path": "web/app.ts", "ext": ".ts", "text": "export const x = 1;\r\n"}
+        ],
+        [
+          {
+            "node_id": "src/a.py::f",
+            "file": "src/a.py",
+            "is_test": false,
+            "zoom": 2,
+            "spots": {"src/a.py::f#body": "111111111111"}
+          },
+          {
+            "node_id": "tests/test_a.py::test_f",
+            "file": "tests/test_a.py",
+            "is_test": true,
+            "zoom": 2,
+            "spots": {"tests/test_a.py::test_f#body": "222222222222"}
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "nodes": {
+          "src/a.py::f": {
+            "node_id": "src/a.py::f",
+            "file": "src/a.py",
+            "is_test": false,
+            "zoom": 2,
+            "spots": {"src/a.py::f#body": "111111111111"}
+          },
+          "src/lib.rs::<file>": {
+            "node_id": "src/lib.rs::<file>",
+            "file": "src/lib.rs",
+            "is_test": false,
+            "zoom": 0,
+            "spots": {"src/lib.rs::<file>#zoom0": "536e506bb909"}
+          },
+          "tests/test_a.py::test_f": {
+            "node_id": "tests/test_a.py::test_f",
+            "file": "tests/test_a.py",
+            "is_test": true,
+            "zoom": 2,
+            "spots": {"tests/test_a.py::test_f#body": "222222222222"}
+          },
+          "web/app.ts::<file>": {
+            "node_id": "web/app.ts::<file>",
+            "file": "web/app.ts",
+            "is_test": false,
+            "zoom": 0,
+            "spots": {"web/app.ts::<file>#zoom0": "b40dedde6082"}
+          }
+        },
+        "spot_table": {
+          "src/a.py::f#body": "111111111111",
+          "src/lib.rs::<file>#zoom0": "536e506bb909",
+          "web/app.ts::<file>#zoom0": "b40dedde6082"
+        },
+        "prod_spot_count": 3,
+        "zoom0_count": 2
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-21",
+      "function": "build_repo_map",
+      "args": [
+        [
+          {"rel_path": "tests/test_smoke.py", "ext": ".py", "text": "def test_ok():\n    assert True\n"}
+        ],
+        []
+      ],
+      "kwargs": {},
+      "expected": {
+        "nodes": {
+          "tests/test_smoke.py::<file>": {
+            "node_id": "tests/test_smoke.py::<file>",
+            "file": "tests/test_smoke.py",
+            "is_test": true,
+            "zoom": 0,
+            "spots": {"tests/test_smoke.py::<file>#zoom0": "deb22a8dcf2d"}
+          }
+        },
+        "spot_table": {},
+        "prod_spot_count": 0,
+        "zoom0_count": 1
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-22",
+      "function": "build_repo_map",
+      "args": [
+        [],
+        [
+          {
+            "node_id": "src/a.py::f1",
+            "file": "src/a.py",
+            "is_test": false,
+            "zoom": 1,
+            "spots": {"shared#spot": "aaaaaaaaaaaa"}
+          },
+          {
+            "node_id": "src/a.py::f2",
+            "file": "src/a.py",
+            "is_test": false,
+            "zoom": 1,
+            "spots": {"shared#spot": "aaaaaaaaaaaa"}
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "nodes": {
+          "src/a.py::f1": {
+            "node_id": "src/a.py::f1",
+            "file": "src/a.py",
+            "is_test": false,
+            "zoom": 1,
+            "spots": {"shared#spot": "aaaaaaaaaaaa"}
+          },
+          "src/a.py::f2": {
+            "node_id": "src/a.py::f2",
+            "file": "src/a.py",
+            "is_test": false,
+            "zoom": 1,
+            "spots": {"shared#spot": "aaaaaaaaaaaa"}
+          }
+        },
+        "spot_table": {
+          "shared#spot": "aaaaaaaaaaaa"
+        },
+        "prod_spot_count": 1,
+        "zoom0_count": 0
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-23",
+      "function": "build_repo_map",
+      "args": [
+        [],
+        [
+          {
+            "node_id": "src/a.py::dup",
+            "file": "src/a.py",
+            "is_test": false,
+            "zoom": 1,
+            "spots": {"s1": "aaaaaaaaaaaa"}
+          },
+          {
+            "node_id": "src/a.py::dup",
+            "file": "src/a.py",
+            "is_test": false,
+            "zoom": 1,
+            "spots": {"s2": "bbbbbbbbbbbb"}
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-24",
+      "function": "build_repo_map",
+      "args": [
+        [],
+        [
+          {
+            "node_id": "src/a.py::f1",
+            "file": "src/a.py",
+            "is_test": false,
+            "zoom": 1,
+            "spots": {"shared#spot": "aaaaaaaaaaaa"}
+          },
+          {
+            "node_id": "src/a.py::f2",
+            "file": "src/a.py",
+            "is_test": false,
+            "zoom": 1,
+            "spots": {"shared#spot": "bbbbbbbbbbbb"}
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-25",
+      "function": "build_repo_map",
+      "args": [{}, []],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-26",
+      "function": "build_repo_map",
+      "args": [[], "not-a-list"],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-27",
+      "function": "diff_spot_tables",
+      "args": [
+        [
+          ["s1", "h1", true],
+          ["s2", "h2", false]
+        ],
+        {"s1": "h1", "s2": "h2"}
+      ],
+      "kwargs": {},
+      "expected": {
+        "changed_idxs": [],
+        "dark_modified": [],
+        "added_spots": [],
+        "removed_spots": []
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-28",
+      "function": "diff_spot_tables",
+      "args": [
+        [
+          ["b_lit", "h1", true],
+          ["z_dark", "h2", false],
+          ["a_dark", "h3", false],
+          ["r_lit", "h4", true],
+          ["same", "h5", true]
+        ],
+        {
+          "b_lit": "h1_new",
+          "z_dark": "h2_new",
+          "a_dark": "h3_new",
+          "same": "h5",
+          "n_add2": "h6",
+          "n_add1": "h7"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "changed_idxs": [0, 1, 2, 3],
+        "dark_modified": ["a_dark", "z_dark"],
+        "added_spots": ["n_add1", "n_add2"],
+        "removed_spots": ["r_lit"]
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-29",
+      "function": "diff_spot_tables",
+      "args": [
+        [
+          ["dark_gone", "h1", false]
+        ],
+        {}
+      ],
+      "kwargs": {},
+      "expected": {
+        "changed_idxs": [0],
+        "dark_modified": [],
+        "added_spots": [],
+        "removed_spots": ["dark_gone"]
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-30",
+      "function": "diff_spot_tables",
+      "args": [{}, {}],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-31",
+      "function": "diff_spot_tables",
+      "args": [[], []],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-32",
+      "function": "diff_spot_tables",
+      "args": [
+        [["s1", "h1", "yes"]],
+        {"s1": "h1"}
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    }
+  ]
+}

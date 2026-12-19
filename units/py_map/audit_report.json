@@ -1,0 +1,36 @@
+{
+  "role": "co_auditor",
+  "verdict": "FLAG",
+  "rule_findings": [
+    {
+      "summary": "No blocking rule violations found in spec.",
+      "blocking": false,
+      "citations": []
+    }
+  ],
+  "ai_findings": [
+    {
+      "summary": "Complexity violation: `_parse_py_file` has a CC of 6, which exceeds the design's stated ceiling of `CC <= 5`.",
+      "blocking": true,
+      "citations": [
+        {
+          "source": "units/py_map/design.md",
+          "quote": "Complexity ceiling: every function `CC <= 5`, `nesting <= 2`, `non-empty lines <= 20`"
+        }
+      ]
+    }
+  ],
+  "unchecked": [
+    {
+      "item": "Direct testing of `_emit_class_node` and `_emit_function_node`",
+      "reason": "Cases only test `extract_python_nodes_only` and `hash_ast_text`. While `extract_python_nodes_only` calls the emitters, there are no specific cases for files containing classes or complex nested control flows to verify the logic of `_collect_control_spots` or `_hash_class`."
+    }
+  ],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/py_map/design.md",
+      "quote": "Complexity ceiling: every function `CC <= 5`, `nesting <= 2`, `non-empty lines <= 20`"
+    }
+  ]
+}

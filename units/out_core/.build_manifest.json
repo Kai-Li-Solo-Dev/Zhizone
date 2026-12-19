@@ -1,0 +1,13 @@
+{
+  "unit": "out_core",
+  "shipped_path": "zhizone/core/out_core.py",
+  "shipped_sha256": "3c75db26768f8bcf04fa6b387ae39df6bed43ba77581bb5639f62c5dee1d1a0e",
+  "spec_sha256": "08dd0f706bce558f40703f45607f775831fdaff5cf92bf5d4f838b51774f9ac4",
+  "design_sha256": "894dad428f7e6547c2091b7361aed029bc70dbd07590a93dd922d6a02621cc73",
+  "cases_sha256": "a76c4e3c403fceb283f91cba55234bab9efe8a7e5bd9646843a63f6f869f1aa0",
+  "tests_passed": 28,
+  "tests_total": 28,
+  "max_cc": 6,
+  "max_nesting": 2,
+  "max_non_empty_lines": 13
+}

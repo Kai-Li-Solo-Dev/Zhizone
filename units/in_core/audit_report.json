@@ -1,0 +1,18 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/in_core/spec.md",
+      "quote": "Validate Supply-declared `meta_files` through SPEC-IN-04 WITHOUT hardcoding any filename whitelist (preserving all valid declared `meta_files`)."
+    },
+    {
+      "source": "units/in_core/design.md",
+      "quote": "Validates each record in `meta_files` via `validate_file_record` only (no filename whitelist and no Product Source Scope filtering, per `HD-01`)."
+    }
+  ]
+}

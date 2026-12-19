@@ -1,0 +1,13 @@
+{
+  "unit": "py_map",
+  "shipped_path": "zhizone/supply/python/py_map.py",
+  "shipped_sha256": "ce6e33fb63ad5584bc8162f08faf6255e5f0cd0eadc9d1c50382bf79e77f4ba5",
+  "spec_sha256": "07d54e2c15de9a623e8072a19dfcecd436f060f571989806c7c442820da2bb02",
+  "design_sha256": "cdce9b80673e6bd6d2bb2210b1f3a6918d9fccd03531f16005b2e8c021b516e4",
+  "cases_sha256": "68ede0f1d4a72edf434c28242cf08efcabcba1afc8a6648dccaa26752ac2f04e",
+  "tests_passed": 11,
+  "tests_total": 11,
+  "max_cc": 6,
+  "max_nesting": 2,
+  "max_non_empty_lines": 16
+}

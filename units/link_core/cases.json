@@ -1,0 +1,617 @@
+{
+  "unit": "link_core",
+  "cases": [
+    {
+      "id": "CASE-01",
+      "function": "validate_edge",
+      "args": [
+        {
+          "from": "src/a.py",
+          "to": "src/b.py",
+          "kind": "direct"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "from": "src/a.py",
+        "to": "src/b.py",
+        "kind": "direct"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-02",
+      "function": "validate_edge",
+      "args": [
+        {
+          "from": "  src/a.py ",
+          "to": "\tsrc/b.py\n",
+          "kind": "opaque"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "from": "src/a.py",
+        "to": "src/b.py",
+        "kind": "opaque"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-03",
+      "function": "validate_edge",
+      "args": [
+        {
+          "from": "cli:zhizone",
+          "to": "src/cli.py",
+          "kind": "cli"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "from": "cli:zhizone",
+        "to": "src/cli.py",
+        "kind": "cli"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-04",
+      "function": "validate_edge",
+      "args": [
+        {
+          "from": "units/link_core/spec.md",
+          "to": "src/core/link_core.py",
+          "kind": "spec"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "from": "units/link_core/spec.md",
+        "to": "src/core/link_core.py",
+        "kind": "spec"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-05",
+      "function": "validate_edge",
+      "args": [
+        "src/a.py -> src/b.py"
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-06",
+      "function": "validate_edge",
+      "args": [
+        {
+          "from": "   ",
+          "to": "src/b.py",
+          "kind": "direct"
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-07",
+      "function": "validate_edge",
+      "args": [
+        {
+          "from": "src/a.py",
+          "to": null,
+          "kind": "direct"
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-08",
+      "function": "validate_edge",
+      "args": [
+        {
+          "from": "src/a.py",
+          "to": "src/b.py",
+          "kind": "dynamic"
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-09",
+      "function": "build_link_graph",
+      "args": [
+        {
+          "nodes": {}
+        },
+        []
+      ],
+      "kwargs": {},
+      "expected": {
+        "edges": [],
+        "opaque_edges": [],
+        "direct_count": 0,
+        "opaque_count": 0,
+        "edge_count": 0
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-10",
+      "function": "build_link_graph",
+      "args": [
+        {
+          "nodes": {
+            "src/a.py": {
+              "is_test": false
+            },
+            "src/b.py": {
+              "is_test": false
+            }
+          }
+        },
+        [
+          {
+            "from": "src/b.py",
+            "to": "src/c.py",
+            "kind": "opaque"
+          },
+          {
+            "from": "units/a/spec.md",
+            "to": "src/a.py",
+            "kind": "spec"
+          },
+          {
+            "from": "cli:run",
+            "to": "src/cli.py",
+            "kind": "cli"
+          },
+          {
+            "from": "src/a.py",
+            "to": "src/b.py",
+            "kind": "direct"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "edges": [
+          {
+            "from": "cli:run",
+            "to": "src/cli.py",
+            "kind": "cli"
+          },
+          {
+            "from": "src/a.py",
+            "to": "src/b.py",
+            "kind": "direct"
+          },
+          {
+            "from": "units/a/spec.md",
+            "to": "src/a.py",
+            "kind": "spec"
+          }
+        ],
+        "opaque_edges": [
+          {
+            "from": "src/b.py",
+            "to": "src/c.py",
+            "kind": "opaque"
+          }
+        ],
+        "direct_count": 3,
+        "opaque_count": 1,
+        "edge_count": 4
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-11",
+      "function": "build_link_graph",
+      "args": [
+        {
+          "nodes": {}
+        },
+        [
+          {
+            "from": "src/a.py",
+            "to": "src/b.py",
+            "kind": "spec"
+          },
+          {
+            "from": " src/a.py ",
+            "to": "src/b.py",
+            "kind": "direct"
+          },
+          {
+            "from": "src/a.py",
+            "to": " src/b.py ",
+            "kind": "direct"
+          },
+          {
+            "from": "src/a.py",
+            "to": "src/b.py",
+            "kind": "cli"
+          },
+          {
+            "from": "src/a.py",
+            "to": "src/b.py",
+            "kind": "opaque"
+          },
+          {
+            "from": " src/a.py",
+            "to": "src/b.py ",
+            "kind": "opaque"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "edges": [
+          {
+            "from": "src/a.py",
+            "to": "src/b.py",
+            "kind": "cli"
+          },
+          {
+            "from": "src/a.py",
+            "to": "src/b.py",
+            "kind": "direct"
+          },
+          {
+            "from": "src/a.py",
+            "to": "src/b.py",
+            "kind": "spec"
+          }
+        ],
+        "opaque_edges": [
+          {
+            "from": "src/a.py",
+            "to": "src/b.py",
+            "kind": "opaque"
+          }
+        ],
+        "direct_count": 3,
+        "opaque_count": 1,
+        "edge_count": 4
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-12",
+      "function": "build_link_graph",
+      "args": [
+        {
+          "nodes": {}
+        },
+        [
+          {
+            "from": "src/z.py",
+            "to": "dyn:import",
+            "kind": "opaque"
+          },
+          {
+            "from": "src/a.py",
+            "to": "dyn:eval",
+            "kind": "opaque"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "edges": [],
+        "opaque_edges": [
+          {
+            "from": "src/a.py",
+            "to": "dyn:eval",
+            "kind": "opaque"
+          },
+          {
+            "from": "src/z.py",
+            "to": "dyn:import",
+            "kind": "opaque"
+          }
+        ],
+        "direct_count": 0,
+        "opaque_count": 2,
+        "edge_count": 2
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-13",
+      "function": "build_link_graph",
+      "args": [
+        null,
+        []
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-14",
+      "function": "build_link_graph",
+      "args": [
+        {
+          "nodes": []
+        },
+        []
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-15",
+      "function": "build_link_graph",
+      "args": [
+        {
+          "nodes": {}
+        },
+        {}
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-16",
+      "function": "build_link_graph",
+      "args": [
+        {
+          "nodes": {}
+        },
+        [
+          {
+            "from": "src/a.py",
+            "to": "src/b.py",
+            "kind": "unknown"
+          }
+        ]
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-17",
+      "function": "detect_spec_drift",
+      "args": [
+        {
+          "nodes": {
+            "src/a.py::f": {
+              "file": "src/a.py",
+              "is_test": false
+            }
+          }
+        },
+        []
+      ],
+      "kwargs": {},
+      "expected": {
+        "has_drift": false,
+        "missing_files": [],
+        "unregistered_files": []
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-18",
+      "function": "detect_spec_drift",
+      "args": [
+        {
+          "nodes": {
+            "src/a.py::f": {
+              "file": "src/a.py",
+              "is_test": false
+            },
+            "src/a.py::g": {
+              "file": "src/a.py",
+              "is_test": false
+            },
+            "src/b.py::run": {
+              "file": "src/b.py",
+              "is_test": false
+            },
+            "tests/test_a.py::test_f": {
+              "file": "tests/test_a.py",
+              "is_test": true
+            }
+          }
+        },
+        [
+          "src/b.py",
+          "src/a.py"
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "has_drift": false,
+        "missing_files": [],
+        "unregistered_files": []
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-19",
+      "function": "detect_spec_drift",
+      "args": [
+        {
+          "nodes": {
+            "src/a.py::f": {
+              "file": "src/a.py",
+              "is_test": false
+            },
+            "tests/test_a.py::test_f": {
+              "file": "tests/test_a.py",
+              "is_test": true
+            }
+          }
+        },
+        [
+          "src/c.py",
+          "src/a.py",
+          "src/b.py"
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "has_drift": true,
+        "missing_files": [
+          "src/b.py",
+          "src/c.py"
+        ],
+        "unregistered_files": []
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-20",
+      "function": "detect_spec_drift",
+      "args": [
+        {
+          "nodes": {
+            "src/a.py::f": {
+              "file": "src/a.py",
+              "is_test": false
+            },
+            "src/z.py::z_fn": {
+              "file": "src/z.py",
+              "is_test": false
+            },
+            "src/m.py::m_fn": {
+              "file": "src/m.py",
+              "is_test": false
+            },
+            "tests/test_z.py::test_z": {
+              "file": "tests/test_z.py",
+              "is_test": true
+            }
+          }
+        },
+        [
+          "src/a.py"
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "has_drift": true,
+        "missing_files": [],
+        "unregistered_files": [
+          "src/m.py",
+          "src/z.py"
+        ]
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-21",
+      "function": "detect_spec_drift",
+      "args": [
+        {
+          "nodes": {
+            "src/a.py::f": {
+              "file": "./src/a.py",
+              "is_test": false
+            },
+            "src/extra.py::helper": {
+              "file": "src\\extra.py",
+              "is_test": false
+            },
+            "tests/test_extra.py::test_helper": {
+              "file": "tests/test_extra.py",
+              "is_test": true
+            }
+          }
+        },
+        [
+          "./src/a.py",
+          "src\\a.py",
+          "src/missing_b.py",
+          "src/missing_a.py"
+        ]
+      ],
+      "kwargs": {},
+      "expected": {
+        "has_drift": true,
+        "missing_files": [
+          "src/missing_a.py",
+          "src/missing_b.py"
+        ],
+        "unregistered_files": [
+          "src/extra.py"
+        ]
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-22",
+      "function": "detect_spec_drift",
+      "args": [
+        {},
+        [
+          "src/a.py"
+        ]
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-23",
+      "function": "detect_spec_drift",
+      "args": [
+        {
+          "nodes": {}
+        },
+        "src/a.py"
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-24",
+      "function": "detect_spec_drift",
+      "args": [
+        {
+          "nodes": {}
+        },
+        [
+          "../escape.py"
+        ]
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-25",
+      "function": "detect_spec_drift",
+      "args": [
+        {
+          "nodes": {
+            "src/a.py::f": {
+              "is_test": false
+            }
+          }
+        },
+        [
+          "src/a.py"
+        ]
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    }
+  ]
+}

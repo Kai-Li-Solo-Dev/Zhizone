@@ -1,0 +1,15 @@
+[
+  {"name": "extract_python_links", "kind": "function", "cc": 4, "nesting": 1, "lines": 12},
+  {"name": "extract_python_links_from_sources", "kind": "function", "cc": 3, "nesting": 1, "lines": 7},
+  {"name": "_import_edges", "kind": "function", "cc": 2, "nesting": 1, "lines": 5},
+  {"name": "_import_node_edges", "kind": "function", "cc": 3, "nesting": 1, "lines": 6},
+  {"name": "_walk_calls", "kind": "function", "cc": 1, "nesting": 1, "lines": 4},
+  {"name": "_walk_calls_rec", "kind": "function", "cc": 5, "nesting": 2, "lines": 13},
+  {"name": "_call_edges", "kind": "function", "cc": 3, "nesting": 1, "lines": 7},
+  {"name": "_attribute_edges", "kind": "function", "cc": 6, "nesting": 1, "lines": 7},
+  {"name": "_is_spec_file", "kind": "function", "cc": 5, "nesting": 1, "lines": 5},
+  {"name": "_extract_backtick_py_paths", "kind": "function", "cc": 3, "nesting": 2, "lines": 7},
+  {"name": "_is_valid_py_path", "kind": "function", "cc": 6, "nesting": 2, "lines": 10},
+  {"name": "_spec_edges", "kind": "function", "cc": 4, "nesting": 2, "lines": 12},
+  {"name": "_dedupe_and_sort", "kind": "function", "cc": 3, "nesting": 2, "lines": 10}
+]

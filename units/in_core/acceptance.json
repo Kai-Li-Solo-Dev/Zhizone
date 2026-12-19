@@ -1,0 +1,12 @@
+{
+  "unit": "in_core",
+  "cases": [
+    {
+      "id": "ACC-IN_CORE-01",
+      "spec_id": "SPEC-IN-06",
+      "kind": "executable",
+      "command": "python3 -m unittest tests/test_zhizone_e2e.py -v",
+      "description": "Executable E2E acceptance proof for in_core in zhizone v0.1.0."
+    }
+  ]
+}

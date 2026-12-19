@@ -1,0 +1,17 @@
+[
+  {"name": "zoom0_hash", "kind": "public", "cc": 2, "nesting": 1, "lines": 5},
+  {"name": "_validate_zoom", "kind": "private", "cc": 4, "nesting": 1, "lines": 4},
+  {"name": "_validate_spot_entry", "kind": "private", "cc": 5, "nesting": 1, "lines": 5},
+  {"name": "_validate_node_spots", "kind": "private", "cc": 4, "nesting": 1, "lines": 8},
+  {"name": "validate_raw_node", "kind": "public", "cc": 5, "nesting": 1, "lines": 17},
+  {"name": "build_zoom0_node", "kind": "public", "cc": 1, "nesting": 0, "lines": 12},
+  {"name": "_index_raw_nodes", "kind": "private", "cc": 4, "nesting": 2, "lines": 12},
+  {"name": "_add_zoom0_fallbacks", "kind": "private", "cc": 5, "nesting": 2, "lines": 15},
+  {"name": "_merge_node_spots", "kind": "private", "cc": 4, "nesting": 2, "lines": 6},
+  {"name": "_build_spot_table", "kind": "private", "cc": 4, "nesting": 2, "lines": 7},
+  {"name": "build_repo_map", "kind": "public", "cc": 4, "nesting": 1, "lines": 15},
+  {"name": "_validate_locked_entry", "kind": "private", "cc": 4, "nesting": 1, "lines": 8},
+  {"name": "_validate_cur_spot_table", "kind": "private", "cc": 3, "nesting": 1, "lines": 5},
+  {"name": "_classify_locked_spot", "kind": "private", "cc": 4, "nesting": 2, "lines": 14},
+  {"name": "diff_spot_tables", "kind": "public", "cc": 5, "nesting": 1, "lines": 20}
+]

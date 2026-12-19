@@ -1,0 +1,100 @@
+[
+  {
+    "name": "_validate_payload_preset",
+    "kind": "private",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 5
+  },
+  {
+    "name": "_is_system_error",
+    "kind": "private",
+    "cc": 2,
+    "nesting": 0,
+    "lines": 5
+  },
+  {
+    "name": "_is_gate_block",
+    "kind": "private",
+    "cc": 3,
+    "nesting": 0,
+    "lines": 6
+  },
+  {
+    "name": "_is_dark_modified",
+    "kind": "private",
+    "cc": 2,
+    "nesting": 0,
+    "lines": 2
+  },
+  {
+    "name": "_validate_command",
+    "kind": "private",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 3
+  },
+  {
+    "name": "_status_tag",
+    "kind": "private",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 9
+  },
+  {
+    "name": "resolve_exit_code",
+    "kind": "public",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 13
+  },
+  {
+    "name": "build_envelope",
+    "kind": "public",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 12
+  },
+  {
+    "name": "render_human_summary",
+    "kind": "public",
+    "cc": 6,
+    "nesting": 1,
+    "lines": 20
+  },
+  {
+    "name": "_format_broken_item",
+    "kind": "private",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_broken_lines",
+    "kind": "private",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 8
+  },
+  {
+    "name": "_lock_line",
+    "kind": "private",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 12
+  },
+  {
+    "name": "_tail_lines",
+    "kind": "private",
+    "cc": 6,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "_first_broken_refs",
+    "kind": "private",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 10
+  }
+]

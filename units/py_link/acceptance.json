@@ -1,0 +1,12 @@
+{
+  "unit": "py_link",
+  "cases": [
+    {
+      "id": "ACC-PYLINK-01",
+      "spec_id": "SPEC-PYLINK-03",
+      "kind": "executable",
+      "command": "python3 -m unittest tests/test_zhizone_e2e.py -v",
+      "description": "Verify py_link extracts Python imports, direct/opaque calls, CLI subcommands, and spec declared files from shared AST cache and meta_files without I/O."
+    }
+  ]
+}

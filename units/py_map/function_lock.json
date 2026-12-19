@@ -1,0 +1,93 @@
+[
+  {
+    "name": "hash_ast_text",
+    "kind": "public",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_strip_docstring",
+    "kind": "private",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_hash_function",
+    "kind": "private",
+    "cc": 1,
+    "nesting": 1,
+    "lines": 7
+  },
+  {
+    "name": "_hash_class",
+    "kind": "private",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 7
+  },
+  {
+    "name": "_collect_control_spots",
+    "kind": "private",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 16
+  },
+  {
+    "name": "_parse_py_file",
+    "kind": "private",
+    "cc": 6,
+    "nesting": 1,
+    "lines": 14
+  },
+  {
+    "name": "_map_node_lines",
+    "kind": "private",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 7
+  },
+  {
+    "name": "_emit_module_top",
+    "kind": "private",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 8
+  },
+  {
+    "name": "_emit_class_node",
+    "kind": "private",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 11
+  },
+  {
+    "name": "_emit_function_node",
+    "kind": "private",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 7
+  },
+  {
+    "name": "_emit_file_nodes",
+    "kind": "private",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 9
+  },
+  {
+    "name": "extract_python_map",
+    "kind": "public",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 14
+  },
+  {
+    "name": "extract_python_nodes_only",
+    "kind": "public",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 3
+  }
+]

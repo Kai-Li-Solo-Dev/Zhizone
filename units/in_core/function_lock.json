@@ -1,0 +1,114 @@
+[
+  {
+    "name": "normalize_rel_path",
+    "kind": "public",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 15
+  },
+  {
+    "name": "is_in_product_scope",
+    "kind": "public",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 12
+  },
+  {
+    "name": "is_test_path",
+    "kind": "public",
+    "cc": 3,
+    "nesting": 0,
+    "lines": 12
+  },
+  {
+    "name": "validate_file_record",
+    "kind": "public",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 15
+  },
+  {
+    "name": "validate_lock_schema",
+    "kind": "public",
+    "cc": 6,
+    "nesting": 1,
+    "lines": 18
+  },
+  {
+    "name": "normalize_intake",
+    "kind": "public",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 22
+  },
+  {
+    "name": "_is_invalid_raw_path",
+    "kind": "private",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_split_rel_parts",
+    "kind": "private",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 10
+  },
+  {
+    "name": "_is_valid_spot",
+    "kind": "private",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "_validate_spots",
+    "kind": "private",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 9
+  },
+  {
+    "name": "_is_valid_spot_idxs",
+    "kind": "private",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 9
+  },
+  {
+    "name": "_is_valid_chain_entry",
+    "kind": "private",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 8
+  },
+  {
+    "name": "_validate_chains",
+    "kind": "private",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 9
+  },
+  {
+    "name": "_normalize_code_files",
+    "kind": "private",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 18
+  },
+  {
+    "name": "_normalize_meta_files",
+    "kind": "private",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_normalize_read_errors",
+    "kind": "private",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 12
+  }
+]

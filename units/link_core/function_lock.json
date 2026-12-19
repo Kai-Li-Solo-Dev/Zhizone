@@ -1,0 +1,58 @@
+[
+  {
+    "name": "_require_non_empty_str",
+    "kind": "private",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_validate_repo_map_nodes",
+    "kind": "private",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 8
+  },
+  {
+    "name": "_dedupe_sort_edges",
+    "kind": "private",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 8
+  },
+  {
+    "name": "_normalize_declared_files",
+    "kind": "private",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_collect_prod_files",
+    "kind": "private",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 8
+  },
+  {
+    "name": "validate_edge",
+    "kind": "public",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 12
+  },
+  {
+    "name": "build_link_graph",
+    "kind": "public",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 20
+  },
+  {
+    "name": "detect_spec_drift",
+    "kind": "public",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 22
+  }
+]

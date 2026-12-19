@@ -1,0 +1,26 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/link_core/spec.md",
+      "quote": "Return a normalized edge dict `{\"from\": trimmed_from, \"to\": trimmed_to, \"kind\": kind}`. Reject non-dict or invalid values with `ValueError`."
+    },
+    {
+      "source": "units/link_core/design.md",
+      "quote": "Returns `{\"from\": trimmed_from, \"to\": trimmed_to, \"kind\": kind}`."
+    },
+    {
+      "source": "units/link_core/spec.md",
+      "quote": "Collect all non-test production file paths from `node[\"file\"]` (normalized via `in_core.normalize_rel_path`) for every node in `repo_map[\"nodes\"].values()` where `node[\"is_test\"] is False` (NEVER use the outer `node_id` key as a file path!)."
+    },
+    {
+      "source": "units/link_core/design.md",
+      "quote": "Iterates over `nodes.values()`; for each `dict` node with `node.get(\"is_test\") is False`, extracts `node.get(\"file\")` and normalizes it via `in_core.normalize_rel_path` (never using the outer `node_id` key as a file path), raising `ValueError` if a non-test node is missing a valid `\"file\"` string."
+    }
+  ]
+}

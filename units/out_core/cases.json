@@ -1,0 +1,506 @@
+{
+  "unit": "out_core",
+  "cases": [
+    {
+      "id": "CASE-01",
+      "function": "resolve_exit_code",
+      "args": [
+        {}
+      ],
+      "kwargs": {},
+      "expected": {
+        "exit_code": 0,
+        "status": "clean"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-02",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "error_kind": "TIMEOUT"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "exit_code": 3,
+        "status": "system_error"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-03",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "status": "MISSING_RUNNER"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "exit_code": 3,
+        "status": "system_error"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-04",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "status": "SYSTEM_ERROR"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "exit_code": 3,
+        "status": "system_error"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-05",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "status": "NO_LOCK",
+          "broken": [
+            "a.py"
+          ],
+          "dark_modified": [
+            "b.py"
+          ]
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "exit_code": 2,
+        "status": "usage_error"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-06",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "status": "USAGE_ERROR"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "exit_code": 2,
+        "status": "usage_error"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-07",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "status": "BROKEN_LINE",
+          "dark_modified": [
+            "b.py"
+          ]
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "exit_code": 1,
+        "status": "gate_block"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-08",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "has_gate_block": true
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "exit_code": 1,
+        "status": "gate_block"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-09",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "status": "DARK_MODIFIED"
+        }
+      ],
+      "kwargs": {
+        "preset": "guided"
+      },
+      "expected": {
+        "exit_code": 0,
+        "status": "clean"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-10",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "status": "DARK_MODIFIED"
+        }
+      ],
+      "kwargs": {
+        "preset": "strict"
+      },
+      "expected": {
+        "exit_code": 1,
+        "status": "gate_block"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-11",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "status": "FAILED_AT_LOCK"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "exit_code": 1,
+        "status": "gate_block"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-12",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "status": "MOCK_CUT"
+        }
+      ],
+      "kwargs": {},
+      "expected": {
+        "exit_code": 1,
+        "status": "gate_block"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-13",
+      "function": "resolve_exit_code",
+      "args": [
+        "not-a-dict"
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-14",
+      "function": "resolve_exit_code",
+      "args": [
+        {}
+      ],
+      "kwargs": {
+        "preset": "loose"
+      },
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-15",
+      "function": "build_envelope",
+      "args": [
+        "check",
+        {
+          "status": "BROKEN_LINE",
+          "broken": [
+            "tests/test_a.py"
+          ]
+        }
+      ],
+      "kwargs": {
+        "preset": "guided"
+      },
+      "expected": {
+        "source": "zhizone",
+        "schema_version": "1.0.0",
+        "command": "check",
+        "preset": "guided",
+        "status": "gate_block",
+        "exit_code": 1,
+        "data": {
+          "status": "BROKEN_LINE",
+          "broken": [
+            "tests/test_a.py"
+          ]
+        }
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-16",
+      "function": "build_envelope",
+      "args": [
+        "lock",
+        {
+          "status": "DARK_MODIFIED",
+          "dark_modified": [
+            "a.py"
+          ]
+        }
+      ],
+      "kwargs": {
+        "preset": "strict"
+      },
+      "expected": {
+        "source": "zhizone",
+        "schema_version": "1.0.0",
+        "command": "lock",
+        "preset": "strict",
+        "status": "gate_block",
+        "exit_code": 1,
+        "data": {
+          "status": "DARK_MODIFIED",
+          "dark_modified": [
+            "a.py"
+          ]
+        }
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-17",
+      "function": "build_envelope",
+      "args": [
+        " check ",
+        {}
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-18",
+      "function": "render_human_summary",
+      "args": [
+        {
+          "command": "check",
+          "status": "clean",
+          "exit_code": 0,
+          "data": {}
+        }
+      ],
+      "kwargs": {},
+      "expected": "[CLEAN] clean",
+      "raises": null
+    },
+    {
+      "id": "CASE-19",
+      "function": "render_human_summary",
+      "args": [
+        {
+          "command": "check",
+          "status": "gate_block",
+          "exit_code": 1,
+          "data": {
+            "status": "BROKEN_LINE",
+            "broken": [
+              "a.py",
+              "b.py",
+              "c.py",
+              "d.py"
+            ],
+            "unlinked": [
+              "t1",
+              "t2"
+            ],
+            "dark_modified": [
+              "x.py"
+            ]
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": "[BROKEN_LINE] broken line\n  broken: a.py, b.py, c.py\n  next: zhizone check --run\n  unlinked: 2 test(s)\n  dark_modified: 1 spot(s)",
+      "raises": null
+    },
+    {
+      "id": "CASE-20",
+      "function": "render_human_summary",
+      "args": [
+        {
+          "command": "check",
+          "status": "system_error",
+          "exit_code": 3,
+          "data": {
+            "error_kind": "TIMEOUT"
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": "[TIMEOUT] timeout",
+      "raises": null
+    },
+    {
+      "id": "CASE-21",
+      "function": "render_human_summary",
+      "args": [
+        {
+          "command": "check",
+          "status": "clean",
+          "exit_code": 0,
+          "data": {
+            "status": "DARK_MODIFIED",
+            "dark_modified": [
+              "x.py"
+            ]
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": "[DARK_MODIFIED] dark modified\n  dark_modified: 1 spot(s) (x.py)",
+      "raises": null
+    },
+    {
+      "id": "CASE-22",
+      "function": "render_human_summary",
+      "args": [
+        {
+          "command": "check",
+          "status": "clean",
+          "exit_code": 0
+        }
+      ],
+      "kwargs": {},
+      "expected": null,
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-23",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "error_kind": "PROBE_ERROR"
+        }
+      ],
+      "kwargs": {
+        "preset": "guided"
+      },
+      "expected": {
+        "exit_code": 3,
+        "status": "system_error"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-24",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "status": "PROBE_ERROR"
+        }
+      ],
+      "kwargs": {
+        "preset": "strict"
+      },
+      "expected": {
+        "exit_code": 3,
+        "status": "system_error"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-25",
+      "function": "resolve_exit_code",
+      "args": [
+        {
+          "error_kind": "SYSTEM_ERROR"
+        }
+      ],
+      "kwargs": {
+        "preset": "guided"
+      },
+      "expected": {
+        "exit_code": 3,
+        "status": "system_error"
+      },
+      "raises": null
+    },
+    {
+      "id": "CASE-26",
+      "function": "render_human_summary",
+      "args": [
+        {
+          "command": "lock",
+          "status": "system_error",
+          "exit_code": 3,
+          "data": {
+            "error_kind": "PROBE_ERROR"
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": "[PROBE_ERROR] probe error",
+      "raises": null
+    },
+    {
+      "id": "CASE-27",
+      "function": "render_human_summary",
+      "args": [
+        {
+          "command": "check",
+          "status": "gate_block",
+          "exit_code": 1,
+          "data": {
+            "status": "BROKEN_LINE",
+            "lock_path": ".zhizone/lock.json",
+            "broken": [
+              "test_calc.T.test_mul"
+            ],
+            "broken_chains": {
+              "test_calc.T.test_mul": {
+                "reason": "SPOT_CHANGED",
+                "lock_ref": "#/chains/test_calc.T.test_mul",
+                "spots": [
+                  {
+                    "idx": 0,
+                    "spot_id": "src/calc.py::mul#entry",
+                    "lock_ref": "#/spots/0"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": "[BROKEN_LINE] broken line\n  test_calc.T.test_mul <- src/calc.py::mul#entry\n  lock: .zhizone/lock.json (#/chains/test_calc.T.test_mul, #/spots/0)\n  next: zhizone check --run",
+      "raises": null
+    },
+    {
+      "id": "CASE-28",
+      "function": "render_human_summary",
+      "args": [
+        {
+          "command": "check",
+          "status": "usage_error",
+          "exit_code": 2,
+          "data": {
+            "status": "NO_LOCK"
+          }
+        }
+      ],
+      "kwargs": {},
+      "expected": "[NO_LOCK] no lock\n  next: zhizone lock",
+      "raises": null
+    }
+  ]
+}
