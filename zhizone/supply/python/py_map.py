@@ -1,6 +1,7 @@
 """Python Supply 1/4: py_map — Single-pass ast.parse cache and normalized AST Spot extraction."""
 import ast
 import hashlib
+import sys
 from typing import Any
 
 from zhizone.core import in_core
@@ -10,6 +11,11 @@ CONTROL_NODES: tuple[type[ast.AST], ...] = (
     ast.If, ast.For, ast.AsyncFor, ast.While, ast.Try, ast.Return, ast.Raise, ast.Match,
 )
 ZOOM: int = 3
+_DUMP_KW: dict[str, Any] = (
+    {"include_attributes": False, "show_empty": True}
+    if sys.version_info >= (3, 13)
+    else {"include_attributes": False}
+)
 
 
 def hash_ast_text(text: str) -> str:
@@ -28,7 +34,7 @@ def _hash_function(fn):
     original = fn.body
     fn.body = [s for s in _strip_docstring(original) if not isinstance(s, CONTROL_NODES)]
     try:
-        return hash_ast_text(ast.dump(fn, include_attributes=False))
+        return hash_ast_text(ast.dump(fn, **_DUMP_KW))
     finally:
         fn.body = original
 
@@ -37,7 +43,7 @@ def _hash_class(cls):
     original = cls.body
     cls.body = [s for s in _strip_docstring(original) if not isinstance(s, (ast.FunctionDef, ast.AsyncFunctionDef))]
     try:
-        return hash_ast_text(ast.dump(cls, include_attributes=False))
+        return hash_ast_text(ast.dump(cls, **_DUMP_KW))
     finally:
         cls.body = original
 
@@ -63,7 +69,7 @@ def _collect_control_spots(fn, fid, rel_path, line_index):
             kind = type(node).__name__.lower()
             counts[kind] = counts.get(kind, 0) + 1
             spot_id = f"{fid}#{kind}_{counts[kind]}"
-            spots[spot_id] = hash_ast_text(ast.dump(node, include_attributes=False))
+            spots[spot_id] = hash_ast_text(ast.dump(node, **_DUMP_KW))
             _map_node_lines(line_index, rel_path, spot_id, node)
         stack.extend(ast.iter_child_nodes(node))
     return spots
@@ -89,7 +95,7 @@ def _emit_module_top(rel_path, is_test, body, raw_nodes, line_index):
     top = [s for s in body if not isinstance(s, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))]
     if not top:
         return
-    top_hash = hash_ast_text(ast.dump(ast.Module(body=top, type_ignores=[]), include_attributes=False))
+    top_hash = hash_ast_text(ast.dump(ast.Module(body=top, type_ignores=[]), **_DUMP_KW))
     raw_nodes.append({"node_id": f"{rel_path}::<module>", "file": rel_path, "is_test": is_test, "zoom": 3, "spots": {f"{rel_path}::<module>#top": top_hash}})
     for stmt in top:
         _map_node_lines(line_index, rel_path, f"{rel_path}::<module>#top", stmt)
